@@ -1,0 +1,504 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>徒步装备清单 · 重量与花费统计</title>
+<style>
+:root{--bg:#f5f7f6;--card:#fff;--line:#e3e7e5;--txt:#1f2937;--sub:#6b7280;--acc:#2f7d5d;--warn:#c2410c;--soft:#eef3f0}
+@media (prefers-color-scheme:dark){:root{--bg:#14181a;--card:#1c2225;--line:#2c3438;--txt:#e6eaec;--sub:#9aa5aa;--acc:#4fb286;--warn:#f97316;--soft:#232b2e}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font:15px/1.6 system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+.wrap{max-width:1100px;margin:0 auto;padding:14px}
+h1{font-size:20px;margin:4px 0}h2{font-size:15px;margin:0 0 8px}
+.sub,.mini{color:var(--sub);font-size:12px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:12px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:end}
+.row>div{flex:1 1 130px}
+label{display:block;font-size:12px;color:var(--sub)}
+input,select,textarea,button{font:inherit;width:100%;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--txt)}
+textarea{resize:vertical;min-height:52px}
+button{cursor:pointer;background:var(--acc);color:#fff;border-color:var(--acc);white-space:nowrap}
+button.ghost{background:var(--card);color:var(--txt);border-color:var(--line)}
+button.sm{width:auto;padding:5px 10px;font-size:13px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.card b{display:block;font-size:19px}.card span{font-size:12px;color:var(--sub)}
+.card.hl{border-color:var(--acc)}
+form.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:8px;align-items:end}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:7px 6px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+th{font-size:12px;color:var(--sub);font-weight:600}
+.num{text-align:right}
+.tag{font-size:11px;padding:1px 7px;border-radius:99px;background:var(--soft);color:var(--acc)}
+.tag.w{color:var(--warn)}
+.bar{height:7px;min-width:60px;background:var(--soft);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--acc)}
+.bar i.over{background:var(--warn)}
+.op{color:var(--acc);cursor:pointer;margin-right:8px;font-size:13px}
+.op.del{color:var(--warn)}
+a{color:var(--acc)}
+.note{font-size:12px;color:var(--sub);white-space:normal;max-width:260px}
+.notice{display:flex;gap:8px;align-items:flex-start;background:#fff7ed;border:1px solid #fed7aa;color:#9a3412;border-radius:10px;padding:9px 12px;font-size:13px;line-height:1.55;margin:10px 0}
+.notice b{color:#7c2d12}
+@media (prefers-color-scheme:dark){.notice{background:#2a2118;border-color:#5b4426;color:#fbbf24}.notice b{color:#fcd34d}}
+#pie{display:flex;justify-content:center}
+#pie svg{width:100%;height:auto;max-width:470px;display:block}
+#pie path{transition:opacity .15s}
+#pie path:hover{opacity:.78;cursor:default}
+@media print{.panel.noprint,form,button,input,select,textarea,.noprint{display:none!important}body{background:#fff}.notice{background:#fff;border-color:#ddd;color:#333}}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <h1>🥾 徒步装备清单</h1>
+ <div class="sub">重量 / 花费统计 · 自动保存到本机浏览器 · <span id="saved">—</span></div>
+ 
+ <div class="notice">
+   <span>⚠️</span>
+   <div><b>请勿填写敏感信息。</b>本页数据仅保存在你自己的浏览器中；但一旦「导出 JSON 并提交到公开仓库」或「生成分享链接」，内容就可能被任何人看到。请不要填写真实姓名、手机号、身份证/证件号、家庭住址、账号密码、订单号、银行卡信息，以及精确行程日期与定位等隐私内容。装备名称、重量、价格等非隐私信息可放心记录。</div>
+ </div>
+ 
+ <!-- 清单与全局设置 -->
+ <div class="panel noprint">
+   <div class="row">
+     <div style="flex:2 1 200px"><label>当前清单</label><select id="listSel"></select></div>
+     <div style="flex:0 0 auto"><button class="ghost sm" id="listNew">新建</button></div>
+     <div style="flex:0 0 auto"><button class="ghost sm" id="listRename">重命名</button></div>
+     <div style="flex:0 0 auto"><button class="ghost sm" id="listCopy">复制</button></div>
+     <div style="flex:0 0 auto"><button class="ghost sm" id="listDel">删除</button></div>
+     <div><label>目标基础重量 (g)</label><input id="target" type="number" min="0" step="50" placeholder="如 6000"></div>
+     <div><label>重量单位</label><select id="unit"><option value="g">g / kg</option><option value="oz">oz / lb</option></select></div>
+     <div><label>货币</label><select id="cur"><option>¥</option><option>$</option><option>€</option><option>£</option></select></div>
+   </div>
+   <div style="margin-top:8px"><label>清单备注（线路、季节、天气…请勿写精确日期与定位）</label><textarea id="note" placeholder="如：秋季 两日重装，夜间约 5℃，需带 2L 水"></textarea></div>
+   <div id="targetBox" style="margin-top:10px"></div>
+ </div>
+ 
+ <div class="cards" id="cards"></div>
+ 
+ <!-- 添加 / 编辑 -->
+ <div class="panel noprint">
+   <h2 id="formTitle">添加装备</h2>
+   <form id="form" class="grid">
+     <div style="grid-column:span 2"><label>装备名称 *</label><input id="f-name" required placeholder="如：帐篷"></div>
+     <div><label>分类</label><select id="f-cat"></select></div>
+     <div><label>品牌 / 型号</label><input id="f-brand" placeholder="选填"></div>
+     <div><label>单件重量 (g)</label><input id="f-weight" type="number" min="0" step="1" value="0"></div>
+     <div><label>数量</label><input id="f-qty" type="number" min="1" step="1" value="1"></div>
+     <div><label>单价</label><input id="f-price" type="number" min="0" step="1" value="0"></div>
+     <div><label>属性</label><select id="f-flag">
+       <option value="pack">背负（计入基础重量）</option>
+       <option value="worn">穿着 / 手持</option>
+       <option value="consumable">消耗品（水/食物/燃料）</option>
+     </select></div>
+     <div><label>状态</label><select id="f-status"><option value="owned">已有</option><option value="todo">待购</option></select></div>
+     <div style="grid-column:span 2"><label>购买 / 评测链接</label><input id="f-link" placeholder="https://…"></div>
+     <div style="grid-column:span 2"><label>备注</label><input id="f-note" placeholder="选填"></div>
+     <div><button type="submit" id="submit">添加</button></div>
+     <div><button type="button" class="ghost" id="cancel">取消编辑</button></div>
+   </form>
+   <div class="mini" style="margin-top:8px">基础重量 = 背包内非消耗品；背包总重 = 基础 + 消耗品；全身总重 = 全部（含穿着）。<br>⚠️ 备注 / 链接栏请勿填写手机号、住址、订单号等敏感信息。</div>
+ </div>
+ 
+ <!-- 列表 -->
+ <div class="panel">
+   <div class="row noprint" style="margin-bottom:10px">
+     <div style="flex:2 1 180px"><input id="q" placeholder="🔍 搜索名称 / 品牌 / 备注"></div>
+     <div><select id="fCat"><option value="">全部分类</option></select></div>
+     <div><select id="fFlag"><option value="">全部属性</option><option value="pack">背负</option><option value="worn">穿着</option><option value="consumable">消耗品</option><option value="todo">仅待购</option></select></div>
+     <div><select id="sort">
+       <option value="cat">按分类</option><option value="weight">按总重量 ↓</option>
+       <option value="price">按总花费 ↓</option><option value="name">按名称</option>
+     </select></div>
+   </div>
+   <div class="scroll"><table id="table"></table></div>
+ </div>
+ 
+ <!-- 饼图 -->
+ <div class="panel">
+   <h2>分类占比饼图</h2>
+   <div class="row noprint" style="margin-bottom:6px">
+     <div style="flex:0 1 150px"><label>统计指标</label><select id="chartMetric">
+       <option value="weight">按重量</option><option value="price">按花费</option></select></div>
+     <div style="flex:0 1 190px"><label>统计范围</label><select id="chartScope">
+       <option value="all">全部装备（全身总重）</option>
+       <option value="backpack">背包内（基础+消耗品）</option>
+       <option value="pack">仅背负（基础重量）</option>
+       <option value="worn">仅穿着 / 手持</option>
+     </select></div>
+     <div style="flex:0 0 auto"><button class="ghost sm" id="chartPng">下载 PNG 图片</button></div>
+   </div>
+   <div id="pie"></div>
+   <div class="mini noprint" style="text-align:center">鼠标悬停在扇形上可查看分类明细；图表随数据实时更新。</div>
+ </div>
+ 
+ <div class="panel"><h2>分类汇总</h2><div class="scroll"><table id="cats"></table></div></div>
+ <div class="panel"><h2>最重的 5 件（减重优先看这里）</h2><div id="top5"></div></div>
+ 
+ <!-- 数据管理 -->
+ <div class="panel noprint">
+   <h2>数据保存与迁移</h2>
+   <div class="row">
+     <div style="flex:0 0 auto"><button class="ghost sm" id="exp">导出 JSON 备份</button></div>
+     <div style="flex:0 0 auto"><button class="ghost sm" id="imp">导入 JSON</button></div>
+     <div style="flex:0 0 auto"><button class="ghost sm" id="csv">导出 CSV</button></div>
+     <div style="flex:0 0 auto"><button class="ghost sm" id="md">导出 Markdown</button></div>
+     <div style="flex:0 0 auto"><button class="ghost sm" id="share">生成分享链接</button></div>
+     <div style="flex:0 0 auto"><button class="ghost sm" id="repo">从仓库 data.json 载入</button></div>
+     <div style="flex:0 0 auto"><button class="ghost sm" id="print">打印 / 存 PDF</button></div>
+     <div style="flex:0 0 auto"><button class="ghost sm" id="clear">清空本清单</button></div>
+     <input type="file" id="file" accept=".json" hidden>
+   </div>
+   <div class="mini" style="margin-top:8px">
+     数据默认自动存在<b>当前浏览器</b>里（换设备/清缓存会丢）。长期保存请用「导出 JSON」备份，或把 JSON 提交到仓库的 <code>data.json</code> 实现云端同步。<br>⚠️ 公开仓库的 <code>data.json</code> 与分享链接<b>任何人可见</b>，提交或分享前请确认不含敏感信息。
+   </div>
+   <div id="shareBox" class="mini" style="margin-top:6px;word-break:break-all"></div>
+ </div>
+ <div class="mini" style="text-align:center;padding:6px 0 20px">Hosted on GitHub Pages · 请勿上传敏感信息</div>
+</div>
+ 
+<script>
+/* ============ 基础工具 ============ */
+const KEY='hike-gear-v2';
+const CATS=['庇护','睡眠','背负','衣物','炊具','水与食物','照明','电子','导航','安全急救','卫生','其他'];
+const COLORS=['#2f7d5d','#4fb286','#8fd3b0','#c2410c','#f59e0b','#d9c227','#0ea5e9','#6366f1','#a855f7','#ec4899','#78716c','#94a3b8'];
+const FLAG={pack:'背负',worn:'穿着',consumable:'消耗'};
+const $=s=>document.querySelector(s);
+const uid=()=>Math.random().toString(36).slice(2,9);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const num=v=>{const n=parseFloat(v);return isFinite(n)&&n>0?n:0;};
+const tw=i=>i.weight*i.qty, tp=i=>i.price*i.qty;
+const OZ=28.3495;
+function fmtW(g){
+ if(db.settings.unit==='oz'){const o=g/OZ;return o>=16?(o/16).toFixed(2)+' lb':o.toFixed(1)+' oz';}
+ return g>=1000?(g/1000).toFixed(2)+' kg':Math.round(g)+' g';
+}
+const fmtM=n=>db.settings.currency+Number(n).toLocaleString('zh-CN',{maximumFractionDigits:0});
+ 
+/* ============ 数据结构 ============ */
+function cleanItem(o){return{
+ id:o.id||uid(), name:String(o.name||'未命名').slice(0,60),
+ cat:CATS.includes(o.cat)?o.cat:'其他', brand:String(o.brand||'').slice(0,60),
+ weight:num(o.weight), price:num(o.price), qty:Math.max(1,Math.round(num(o.qty)||1)),
+ flag:['pack','worn','consumable'].includes(o.flag)?o.flag:'pack',
+ status:o.status==='todo'?'todo':'owned',
+ link:String(o.link||''), note:String(o.note||'')};}
+function cleanList(l){return{id:l.id||uid(),name:String(l.name||'未命名清单').slice(0,40),
+ target:num(l.target),note:String(l.note||''),items:(Array.isArray(l.items)?l.items:[]).map(cleanItem)};}
+function cleanDB(d){
+ let lists=(Array.isArray(d.lists)?d.lists:[]).map(cleanList);
+ if(!lists.length)lists=[cleanList({name:'我的装备',items:[]})];
+ return{version:2,
+   settings:{unit:d.settings&&d.settings.unit==='oz'?'oz':'g',currency:(d.settings&&d.settings.currency)||'¥'},
+   lists:lists,
+   activeId:lists.some(l=>l.id===d.activeId)?d.activeId:lists[0].id};
+}
+ 
+const SAMPLE=[
+{name:'帐篷',cat:'庇护',brand:'示例 2P 双层',weight:1600,price:1200,flag:'pack'},
+{name:'地钉',cat:'庇护',brand:'',weight:12,qty:8,price:8,flag:'pack'},
+{name:'睡袋',cat:'睡眠',brand:'舒适 0℃',weight:900,price:800,flag:'pack'},
+{name:'充气垫',cat:'睡眠',brand:'R值 3.5',weight:420,price:450,flag:'pack'},
+{name:'背包 45L',cat:'背负',brand:'',weight:1100,price:900,flag:'pack'},
+{name:'冲锋衣',cat:'衣物',brand:'',weight:350,price:700,flag:'worn'},
+{name:'抓绒',cat:'衣物',brand:'',weight:280,price:250,flag:'pack'},
+{name:'徒步鞋',cat:'衣物',brand:'',weight:400,qty:2,price:600,flag:'worn'},
+{name:'登山杖',cat:'其他',brand:'碳纤',weight:240,qty:2,price:300,flag:'worn'},
+{name:'炉头',cat:'炊具',brand:'',weight:90,price:180,flag:'pack'},
+{name:'钛锅 750ml',cat:'炊具',brand:'',weight:130,price:220,flag:'pack'},
+{name:'气罐 230g',cat:'炊具',brand:'',weight:380,price:35,flag:'consumable'},
+{name:'饮用水',cat:'水与食物',brand:'2L',weight:2000,price:5,flag:'consumable'},
+{name:'行动粮',cat:'水与食物',brand:'两日',weight:900,price:80,flag:'consumable'},
+{name:'滤水器',cat:'水与食物',brand:'',weight:60,price:260,flag:'pack',status:'todo'},
+{name:'头灯',cat:'照明',brand:'',weight:80,price:180,flag:'pack'},
+{name:'充电宝 10000',cat:'电子',brand:'',weight:200,price:120,flag:'pack'},
+{name:'急救包',cat:'安全急救',brand:'',weight:150,price:90,flag:'pack'},
+{name:'地图 / 哨子',cat:'导航',brand:'',weight:40,price:30,flag:'pack'}
+];
+function defaultDB(){const l=cleanList({name:'示例：两日重装',target:6000,note:'夜间约 5℃，需带 2L 水',items:SAMPLE});
+ return{version:2,settings:{unit:'g',currency:'¥'},lists:[l],activeId:l.id};}
+ 
+const hadLocal=!!localStorage.getItem(KEY);
+function loadDB(){
+ try{const d=JSON.parse(localStorage.getItem(KEY));if(d&&Array.isArray(d.lists)&&d.lists.length)return cleanDB(d);}catch(e){}
+ try{const old=JSON.parse(localStorage.getItem('hiking-gear-v1'));
+   if(Array.isArray(old)&&old.length){const db=defaultDB();db.lists=[cleanList({name:'我的装备',items:old})];db.activeId=db.lists[0].id;return db;}}catch(e){}
+ return defaultDB();
+}
+let db=loadDB(), editId=null;
+const curList=()=>db.lists.find(l=>l.id===db.activeId)||db.lists[0];
+ 
+function save(){
+ try{localStorage.setItem(KEY,JSON.stringify(db));
+   $('#saved').textContent='已保存 '+new Date().toLocaleTimeString('zh-CN');
+ }catch(e){$('#saved').textContent='⚠ 保存失败，请导出备份';}
+}
+ 
+/* ============ 统计 ============ */
+function stats(items){
+ const s=f=>items.filter(f).reduce((a,i)=>a+tw(i),0);
+ const base=s(i=>i.flag==='pack'), worn=s(i=>i.flag==='worn'), cons=s(i=>i.flag==='consumable');
+ const cost=items.reduce((a,i)=>a+tp(i),0);
+ const todo=items.filter(i=>i.status==='todo').reduce((a,i)=>a+tp(i),0);
+ const big3=items.filter(i=>['庇护','睡眠','背负'].includes(i.cat)&&i.flag==='pack').reduce((a,i)=>a+tw(i),0);
+ return{base,worn,cons,pack:base+cons,all:base+worn+cons,cost,todo,
+   count:items.reduce((a,i)=>a+i.qty,0),big3};
+}
+ 
+/* ============ 饼图（原生 SVG，无外部依赖） ============ */
+function arcPath(cx,cy,R,r,a0,a1){
+ const P=(a,rr)=>[(cx+rr*Math.cos(a)).toFixed(2),(cy+rr*Math.sin(a)).toFixed(2)];
+ const big=(a1-a0)>Math.PI?1:0;
+ const [x0,y0]=P(a0,R),[x1,y1]=P(a1,R),[x2,y2]=P(a1,r),[x3,y3]=P(a0,r);
+ return `M${x0} ${y0}A${R} ${R} 0 ${big} 1 ${x1} ${y1}L${x2} ${y2}A${r} ${r} 0 ${big} 0 ${x3} ${y3}Z`;
+}
+function renderChart(){
+ const L=curList(), metric=$('#chartMetric').value, scope=$('#chartScope').value;
+ const items=L.items.filter(i=>scope==='all'?true:scope==='pack'?i.flag==='pack':scope==='worn'?i.flag==='worn':i.flag!=='worn');
+ const val=i=>metric==='weight'?tw(i):tp(i);
+ const fmt=metric==='weight'?fmtW:fmtM;
+ const rows=CATS.map((c,k)=>({c,color:COLORS[k%COLORS.length],
+     v:items.filter(i=>i.cat===c).reduce((a,i)=>a+val(i),0)}))
+   .filter(r=>r.v>0).sort((a,b)=>b.v-a.v);
+ const total=rows.reduce((a,r)=>a+r.v,0);
+ 
+ const cs=getComputedStyle(document.body);
+ const txt=cs.color, sub=getComputedStyle($('#saved')).color;
+ const bg=getComputedStyle(document.querySelector('.panel')).backgroundColor||'#fff';
+ const line=getComputedStyle(document.querySelector('.panel')).borderTopColor||'#ddd';
+ const cx=132,cy=152,R=100,r=62;
+ const scopeName={all:'全身总重',backpack:'背包总重',pack:'基础重量',worn:'穿着/手持'}[scope];
+ const title=(metric==='weight'?'分类重量占比 · '+scopeName:'分类花费占比')+'';
+ 
+ let slices='',labels='',legend='';
+ if(!total){
+   slices=`<circle cx="${cx}" cy="${cy}" r="${(R+r)/2}" fill="none" stroke="${line}" stroke-width="${R-r}"/>`;
+   legend=`<text x="252" y="60" font-size="13" fill="${sub}">暂无数据</text>`;
+ }else{
+   let a=-Math.PI/2;
+   rows.forEach(row=>{
+     const f=row.v/total, a1=a+f*Math.PI*2;
+     if(f>=0.9999){
+       slices+=`<circle cx="${cx}" cy="${cy}" r="${(R+r)/2}" fill="none" stroke="${row.color}" stroke-width="${R-r}"><title>${esc(row.c)} ${fmt(row.v)} 100%</title></circle>`;
+     }else{
+       slices+=`<path d="${arcPath(cx,cy,R,r,a,a1)}" fill="${row.color}" stroke="${bg}" stroke-width="1.5"><title>${esc(row.c)}：${fmt(row.v)}（${(f*100).toFixed(1)}%）</title></path>`;
+     }
+     if(f>=0.07){
+       const mid=(a+a1)/2, rr=(R+r)/2;
+       labels+=`<text x="${(cx+rr*Math.cos(mid)).toFixed(1)}" y="${(cy+rr*Math.sin(mid)+4).toFixed(1)}" font-size="11" font-weight="600" fill="#fff" text-anchor="middle">${(f*100).toFixed(0)}%</text>`;
+     }
+     a=a1;
+   });
+   legend=rows.map((row,k)=>{
+     const y=56+k*19;
+     return `<rect x="252" y="${y-9}" width="10" height="10" rx="2" fill="${row.color}"/>
+       <text x="268" y="${y}" font-size="12" fill="${txt}">${esc(row.c)}</text>
+       <text x="436" y="${y}" font-size="11" fill="${sub}" text-anchor="end">${fmt(row.v)} · ${(row.v/total*100).toFixed(1)}%</text>`;
+   }).join('');
+ }
+ const centerVal=total?fmt(total):'—';
+ $('#pie').innerHTML=
+  `<svg xmlns="http://www.w3.org/2000/svg" width="440" height="284" viewBox="0 0 440 284" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">
+     <rect x="0" y="0" width="440" height="284" fill="${bg}"/>
+     <text x="14" y="22" font-size="13" font-weight="600" fill="${txt}">${esc(title)}</text>
+     <text x="426" y="22" font-size="11" fill="${sub}" text-anchor="end">${esc(L.name)}</text>
+     ${slices}${labels}
+     <text x="${cx}" y="${cy-4}" font-size="11" fill="${sub}" text-anchor="middle">${metric==='weight'?'合计重量':'合计花费'}</text>
+     <text x="${cx}" y="${cy+18}" font-size="17" font-weight="700" fill="${txt}" text-anchor="middle">${centerVal}</text>
+     ${legend}
+   </svg>`;
+}
+$('#chartMetric').onchange=renderChart;
+$('#chartScope').onchange=renderChart;
+$('#chartPng').onclick=()=>{
+ const svg=document.querySelector('#pie svg');if(!svg)return;
+ const s=new XMLSerializer().serializeToString(svg);
+ const img=new Image();
+ img.onload=()=>{
+   const c=document.createElement('canvas');c.width=880;c.height=568;
+   const ctx=c.getContext('2d');
+   ctx.fillStyle=getComputedStyle(document.querySelector('.panel')).backgroundColor||'#fff';
+   ctx.fillRect(0,0,c.width,c.height);ctx.drawImage(img,0,0,c.width,c.height);
+   c.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);
+     a.download=curList().name+'-占比图.png';a.click();URL.revokeObjectURL(a.href);});
+ };
+ img.onerror=()=>alert('图片导出失败，可直接截图保存');
+ img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(s);
+};
+ 
+/* ============ 渲染 ============ */
+$('#f-cat').innerHTML=CATS.map(c=>`<option>${c}</option>`).join('');
+$('#fCat').innerHTML='<option value="">全部分类</option>'+CATS.map(c=>`<option>${c}</option>`).join('');
+ 
+function render(){
+ const L=curList(), st=stats(L.items);
+ $('#listSel').innerHTML=db.lists.map(l=>`<option value="${l.id}"${l.id===db.activeId?' selected':''}>${esc(l.name)}（${l.items.length}）</option>`).join('');
+ $('#target').value=L.target||''; $('#note').value=L.note||'';
+ $('#unit').value=db.settings.unit; $('#cur').value=db.settings.currency;
+ 
+ if(L.target>0){
+   const pct=Math.min(100,st.base/L.target*100), over=st.base>L.target;
+   $('#targetBox').innerHTML=`<div class="mini">目标基础重量 ${fmtW(L.target)} ｜ 当前 ${fmtW(st.base)} ｜ ${over?'超出 '+fmtW(st.base-L.target):'还可加 '+fmtW(L.target-st.base)}</div>
+     <div class="bar" style="height:9px;margin-top:4px"><i class="${over?'over':''}" style="width:${pct}%"></i></div>`;
+ }else $('#targetBox').innerHTML='';
+ 
+ $('#cards').innerHTML=[
+   ['基础重量 Base',fmtW(st.base),1],['消耗品',fmtW(st.cons),0],['背包总重',fmtW(st.pack),1],
+   ['穿着 / 手持',fmtW(st.worn),0],['全身总重',fmtW(st.all),0],['三大件',fmtW(st.big3),0],
+   ['总花费',fmtM(st.cost),1],['待购预算',fmtM(st.todo),0],['件数',st.count+' 件',0]
+ ].map(([k,v,h])=>`<div class="card${h?' hl':''}"><span>${k}</span><b>${v}</b></div>`).join('');
+ 
+ const q=$('#q').value.trim().toLowerCase(), fc=$('#fCat').value, ff=$('#fFlag').value, sort=$('#sort').value;
+ const cmp={cat:(a,b)=>CATS.indexOf(a.cat)-CATS.indexOf(b.cat)||tw(b)-tw(a),
+   weight:(a,b)=>tw(b)-tw(a),price:(a,b)=>tp(b)-tp(a),name:(a,b)=>a.name.localeCompare(b.name,'zh')};
+ const list=L.items.filter(i=>
+     (i.name+i.brand+i.note+i.cat).toLowerCase().includes(q) &&
+     (!fc||i.cat===fc) &&
+     (!ff||(ff==='todo'?i.status==='todo':i.flag===ff))
+   ).sort(cmp[sort]);
+ 
+ $('#table').innerHTML=`<thead><tr><th>名称</th><th>分类</th><th>品牌/型号</th>
+   <th class="num">单重</th><th class="num">数量</th><th class="num">总重</th>
+   <th class="num">单价</th><th class="num">总价</th><th>属性</th><th>状态</th><th class="noprint">操作</th></tr></thead><tbody>`+
+   (list.map(i=>`<tr>
+     <td>${i.link?`<a href="${esc(i.link)}" target="_blank" rel="noopener">${esc(i.name)}</a>`:esc(i.name)}
+       ${i.note?`<div class="note">${esc(i.note)}</div>`:''}</td>
+     <td>${i.cat}</td><td>${esc(i.brand)}</td>
+     <td class="num">${fmtW(i.weight)}</td><td class="num">${i.qty}</td>
+     <td class="num"><b>${fmtW(tw(i))}</b></td>
+     <td class="num">${fmtM(i.price)}</td><td class="num">${fmtM(tp(i))}</td>
+     <td><span class="tag">${FLAG[i.flag]}</span></td>
+     <td>${i.status==='todo'?'<span class="tag w">待购</span>':'<span class="mini">已有</span>'}</td>
+     <td class="noprint"><span class="op" data-act="edit" data-id="${i.id}">编辑</span>
+       <span class="op" data-act="copy" data-id="${i.id}">复制</span>
+       <span class="op del" data-act="del" data-id="${i.id}">删除</span></td></tr>`).join('')
+     ||`<tr><td colspan="11" class="mini">没有匹配的装备</td></tr>`)+
+   `</tbody><tfoot><tr><th colspan="5">当前筛选合计</th>
+     <th class="num">${fmtW(list.reduce((a,i)=>a+tw(i),0))}</th><th></th>
+     <th class="num">${fmtM(list.reduce((a,i)=>a+tp(i),0))}</th><th colspan="3"></th></tr></tfoot>`;
+ 
+ const rows=CATS.map(c=>{const g=L.items.filter(i=>i.cat===c);
+   return{c,n:g.reduce((a,i)=>a+i.qty,0),w:g.reduce((a,i)=>a+tw(i),0),p:g.reduce((a,i)=>a+tp(i),0)};})
+   .filter(r=>r.n).sort((a,b)=>b.w-a.w);
+ $('#cats').innerHTML=`<thead><tr><th>分类</th><th class="num">件数</th><th class="num">重量</th>
+   <th class="num">占总重</th><th>重量占比</th><th class="num">花费</th><th class="num">占花费</th></tr></thead><tbody>`+
+   rows.map(r=>{const pw=st.all?r.w/st.all*100:0, pp=st.cost?r.p/st.cost*100:0;
+     return `<tr><td>${r.c}</td><td class="num">${r.n}</td><td class="num">${fmtW(r.w)}</td>
+     <td class="num">${pw.toFixed(1)}%</td><td><div class="bar"><i style="width:${pw}%"></i></div></td>
+     <td class="num">${fmtM(r.p)}</td><td class="num">${pp.toFixed(1)}%</td></tr>`;}).join('')+`</tbody>`;
+ 
+ const top=[...L.items].sort((a,b)=>tw(b)-tw(a)).slice(0,5), max=top.length?tw(top[0]):1;
+ $('#top5').innerHTML=top.map(i=>`<div style="display:flex;gap:10px;align-items:center;margin:5px 0">
+   <div style="flex:0 0 150px;font-size:13px">${esc(i.name)}</div>
+   <div class="bar" style="flex:1"><i style="width:${tw(i)/max*100}%"></i></div>
+   <div class="num" style="flex:0 0 90px;font-size:13px">${fmtW(tw(i))}</div></div>`).join('')||'<div class="mini">暂无数据</div>';
+ 
+ renderChart();
+}
+ 
+/* ============ 交互 ============ */
+function resetForm(){editId=null;$('#form').reset();$('#f-qty').value=1;$('#submit').textContent='添加';$('#formTitle').textContent='添加装备';}
+$('#form').addEventListener('submit',e=>{
+ e.preventDefault();
+ const o=cleanItem({id:editId||uid(),name:$('#f-name').value.trim(),cat:$('#f-cat').value,brand:$('#f-brand').value.trim(),
+   weight:$('#f-weight').value,qty:$('#f-qty').value,price:$('#f-price').value,flag:$('#f-flag').value,
+   status:$('#f-status').value,link:$('#f-link').value.trim(),note:$('#f-note').value.trim()});
+ if(!o.name)return;
+ const L=curList();
+ if(editId)L.items=L.items.map(i=>i.id===editId?o:i); else L.items.push(o);
+ resetForm();save();render();
+});
+$('#cancel').onclick=resetForm;
+document.addEventListener('keydown',e=>{if(e.key==='Escape')resetForm();});
+ 
+$('#table').addEventListener('click',e=>{
+ const el=e.target.closest('[data-act]');if(!el)return;
+ const L=curList(), i=L.items.find(x=>x.id===el.dataset.id);if(!i)return;
+ const act=el.dataset.act;
+ if(act==='del'){if(confirm('删除「'+i.name+'」？')){L.items=L.items.filter(x=>x!==i);save();render();}}
+ else if(act==='copy'){L.items.push(cleanItem({...i,id:uid()}));save();render();}
+ else{editId=i.id;$('#f-name').value=i.name;$('#f-cat').value=i.cat;$('#f-brand').value=i.brand;
+   $('#f-weight').value=i.weight;$('#f-qty').value=i.qty;$('#f-price').value=i.price;
+   $('#f-flag').value=i.flag;$('#f-status').value=i.status;$('#f-link').value=i.link;$('#f-note').value=i.note;
+   $('#submit').textContent='保存修改';$('#formTitle').textContent='编辑：'+i.name;
+   window.scrollTo({top:0,behavior:'smooth'});}
+});
+ 
+['q','fCat','fFlag','sort'].forEach(id=>$('#'+id).addEventListener('input',render));
+$('#unit').onchange=e=>{db.settings.unit=e.target.value;save();render();};
+$('#cur').onchange=e=>{db.settings.currency=e.target.value;save();render();};
+$('#target').onchange=e=>{curList().target=num(e.target.value);save();render();};
+$('#note').onchange=e=>{curList().note=e.target.value;save();};
+$('#listSel').onchange=e=>{db.activeId=e.target.value;resetForm();save();render();};
+$('#listNew').onclick=()=>{const n=prompt('新清单名称：','新线路');if(!n)return;
+ const l=cleanList({name:n,items:[]});db.lists.push(l);db.activeId=l.id;save();render();};
+$('#listRename').onclick=()=>{const L=curList();const n=prompt('重命名：',L.name);if(!n)return;L.name=n;save();render();};
+$('#listCopy').onclick=()=>{const L=curList();const c=cleanList({...L,id:uid(),name:L.name+' 副本',
+ items:L.items.map(i=>({...i,id:uid()}))});db.lists.push(c);db.activeId=c.id;save();render();};
+$('#listDel').onclick=()=>{if(db.lists.length<2)return alert('至少保留一个清单');
+ if(confirm('删除清单「'+curList().name+'」？')){db.lists=db.lists.filter(l=>l.id!==db.activeId);db.activeId=db.lists[0].id;save();render();}};
+$('#clear').onclick=()=>{if(confirm('清空当前清单全部装备？建议先导出备份')){curList().items=[];save();render();}};
+ 
+/* ============ 导入导出 ============ */
+function dl(name,text,type){const a=document.createElement('a');
+ a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click();URL.revokeObjectURL(a.href);}
+const stamp=()=>new Date().toISOString().slice(0,10);
+$('#exp').onclick=()=>dl('gear-backup-'+stamp()+'.json',JSON.stringify(db,null,2),'application/json');
+$('#csv').onclick=()=>{const L=curList();
+ const head='名称,分类,品牌型号,单件重量g,数量,总重量g,单价,总价,属性,状态,链接,备注\n';
+ const body=L.items.map(i=>[i.name,i.cat,i.brand,i.weight,i.qty,tw(i),i.price,tp(i),FLAG[i.flag],
+   i.status==='todo'?'待购':'已有',i.link,i.note].map(v=>`"${String(v).replace(/"/g,'""')}"`).join(',')).join('\n');
+ dl(L.name+'.csv','\ufeff'+head+body,'text/csv');};
+$('#md').onclick=()=>{const L=curList(),st=stats(L.items);
+ let t=`# ${L.name}\n\n${L.note||''}\n\n- 基础重量：${fmtW(st.base)}\n- 背包总重：${fmtW(st.pack)}\n- 全身总重：${fmtW(st.all)}\n- 总花费：${fmtM(st.cost)}\n\n`;
+ t+='| 名称 | 分类 | 品牌型号 | 单重 | 数量 | 总重 | 总价 | 属性 |\n|---|---|---|---:|---:|---:|---:|---|\n';
+ t+=L.items.map(i=>`| ${i.name} | ${i.cat} | ${i.brand} | ${fmtW(i.weight)} | ${i.qty} | ${fmtW(tw(i))} | ${fmtM(tp(i))} | ${FLAG[i.flag]} |`).join('\n');
+ dl(L.name+'.md',t,'text/markdown');};
+$('#print').onclick=()=>window.print();
+$('#imp').onclick=()=>$('#file').click();
+$('#file').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();
+ r.onload=()=>{try{
+     const d=JSON.parse(r.result);
+     if(d&&Array.isArray(d.lists)){if(confirm('导入备份将覆盖全部现有清单，继续？')){db=cleanDB(d);save();render();}}
+     else if(Array.isArray(d)){const l=cleanList({name:'导入的清单',items:d});db.lists.push(l);db.activeId=l.id;save();render();}
+     else throw 0;
+   }catch(err){alert('文件格式不正确');}};
+ r.readAsText(f);e.target.value='';};
+ 
+/* 分享链接 */
+const enc=s=>{const b=new TextEncoder().encode(s);let x='';b.forEach(v=>x+=String.fromCharCode(v));return btoa(x).replace(/\+/g,'-').replace(/\//g,'_');};
+const dec=s=>{s=s.replace(/-/g,'+').replace(/_/g,'/');return new TextDecoder().decode(Uint8Array.from(atob(s),c=>c.charCodeAt(0)));};
+$('#share').onclick=async()=>{
+ if(!confirm('分享链接包含本清单全部内容，任何拿到链接的人都能看到。确认不含敏感信息后继续？'))return;
+ const url=location.origin+location.pathname+'#d='+enc(JSON.stringify(curList()));
+ $('#shareBox').innerHTML='分享链接（对方打开即可看到这份清单）：<br><a href="'+url+'">'+url+'</a>';
+ try{await navigator.clipboard.writeText(url);$('#shareBox').innerHTML+='<br>✅ 已复制到剪贴板';}catch(e){}
+};
+function readHash(){const m=location.hash.match(/d=([^&]+)/);if(!m)return;
+ try{const l=cleanList(JSON.parse(dec(m[1])));l.id=uid();l.name=l.name+'（分享）';
+   db.lists.push(l);db.activeId=l.id;save();}catch(e){}
+ history.replaceState(null,'',location.pathname);}
+ 
+/* 仓库云端数据 */
+function fromRepo(ask){
+ fetch('data.json?t='+Date.now()).then(r=>r.ok?r.json():null).then(d=>{
+   if(!d)return ask&&alert('仓库中还没有 data.json');
+   if(ask&&!confirm('用仓库 data.json 覆盖本机数据？'))return;
+   if(Array.isArray(d)){const b=defaultDB();b.lists=[cleanList({name:'仓库清单',items:d})];b.activeId=b.lists[0].id;db=b;}
+   else db=cleanDB(d);
+   save();render();
+ }).catch(()=>ask&&alert('读取 data.json 失败'));
+}
+$('#repo').onclick=()=>fromRepo(true);
+ 
+/* ============ 启动 ============ */
+readHash();
+render();
+if(!hadLocal){save();fromRepo(false);}
+if(window.matchMedia){const mq=matchMedia('(prefers-color-scheme:dark)');
+ mq.addEventListener?mq.addEventListener('change',renderChart):mq.addListener(renderChart);}
+</script>
+</body>
+</html>
