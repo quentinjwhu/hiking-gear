@@ -752,32 +752,51 @@ document.addEventListener('click',()=>{ setTimeout(()=>{
 },0); },true);
 /* ===== 新增结束 ===== */
 
- /* ================= 装备清单增强模块 v1 ================= */
+/* ================= 装备清单增强模块 v1 ================= */
 (function(){
 if(window.__gearPlus) return; window.__gearPlus=1;
 
 const L=(zh,en)=>LANG==='en'?en:zh;
-const view=document.getElementById('view-gear')||document.querySelector('[id^="view-"]');
-if(!view) return;
+const view=document.getElementById('view-gear')
+  ||document.querySelector('[id^="view-"]:not(#view-routes)')||document.body;
 const getItems=()=>{try{return curList().items||[]}catch(e){return []}};
-const getTbody=()=>{const t=view.querySelector('table');return t?(t.querySelector('tbody')||t):null};
-const redraw=()=>{['render','renderAll','draw','refresh'].some(n=>{if(typeof window[n]==='function'){window[n]();return true}})};
+const redraw=()=>{['render','renderAll','draw','refresh'].some(n=>{
+  if(typeof window[n]==='function'){window[n]();return true}})};
 const num=n=>Number(n)||0;
 const tot=i=>num(i.weight)*num(i.qty||1);
 const cost=i=>num(i.price)*num(i.qty||1);
 const packed=i=>!!(i.packed||i.done||i.checked);
+const key=(it,i)=>it&&it.id!=null?String(it.id):'idx'+i;
+
+/* 找装备行：table 优先，其次 data-id，其次常见 class */
+function getRows(){
+  const t=view.querySelector('table');
+  if(t) return [...(t.querySelector('tbody')||t).rows].filter(r=>r.cells.length>1);
+  let e=[...view.querySelectorAll('[data-id]')];
+  if(!e.length) e=[...view.querySelectorAll('.item,.gear-item,.row,li')];
+  return e.filter(r=>r.querySelector('input,button')||r.textContent.trim());
+}
+/* 行 → 装备下标 */
+function idxOf(row,pos){
+  const list=getItems(), did=row.dataset.id;
+  if(did!=null){const k=list.findIndex(x=>String(x.id)===String(did)); if(k>=0) return k;}
+  return pos<list.length?pos:-1;
+}
 
 /* ---- 工具条 ---- */
 const bar=document.createElement('div');
+bar.className='noprint';
 bar.style.cssText='display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0';
 bar.innerHTML=`
-<input id="gpQ" type="search" style="flex:1;min-width:140px;padding:6px 8px;border:1px solid var(--line,#ccc);border-radius:6px;background:var(--bg,#fff);color:inherit">
-<select id="gpCat" style="padding:6px;border-radius:6px;border:1px solid var(--line,#ccc);background:var(--bg,#fff);color:inherit"></select>
-<select id="gpSt" style="padding:6px;border-radius:6px;border:1px solid var(--line,#ccc);background:var(--bg,#fff);color:inherit"></select>
-<select id="gpSort" style="padding:6px;border-radius:6px;border:1px solid var(--line,#ccc);background:var(--bg,#fff);color:inherit"></select>
-<label style="display:flex;align-items:center;gap:4px;font-size:13px"><input id="gpUn" type="checkbox"><span id="gpUnL"></span></label>
-<button id="gpReset" type="button" style="padding:6px 10px;border-radius:6px;border:1px solid var(--line,#ccc);background:transparent;color:inherit;cursor:pointer"></button>`;
+<input id="gpQ" type="search" style="flex:1;min-width:150px;padding:6px 8px;border:1px solid var(--line,#e3e7e5);border-radius:6px;background:var(--card,#fff);color:inherit">
+<select id="gpCat" style="padding:6px;border-radius:6px;border:1px solid var(--line,#e3e7e5);background:var(--card,#fff);color:inherit"></select>
+<select id="gpSt" style="padding:6px;border-radius:6px;border:1px solid var(--line,#e3e7e5);background:var(--card,#fff);color:inherit"></select>
+<select id="gpSort" style="padding:6px;border-radius:6px;border:1px solid var(--line,#e3e7e5);background:var(--card,#fff);color:inherit"></select>
+<button id="gpUn" type="button" class="ghost sm"></button>
+<button id="gpReset" type="button" class="ghost sm"></button>`;
+
 const info=document.createElement('div');
+info.className='mini';
 info.style.cssText='font-size:13px;margin:6px 0;line-height:1.7';
 const pbWrap=document.createElement('div');
 pbWrap.style.cssText='height:8px;border-radius:4px;background:var(--line,#ddd);overflow:hidden;margin:4px 0 10px';
@@ -786,43 +805,53 @@ pb.style.cssText='height:100%;width:0;transition:width .3s';
 pbWrap.appendChild(pb);
 
 function mount(){
-  const t=view.querySelector('table'); if(!t||bar.parentNode) return;
-  t.parentNode.insertBefore(bar,t); bar.after(info); info.after(pbWrap);
+  if(bar.parentNode) return;
+  const a=view.querySelector('table')
+    ||view.querySelector('#gearBody,#items,#listBody')
+    ||view.querySelector('h2')?.nextElementSibling
+    ||view.firstElementChild;
+  if(a&&a.parentNode) a.parentNode.insertBefore(bar,a); else view.appendChild(bar);
+  bar.after(info); info.after(pbWrap);
 }
 const $=id=>bar.querySelector('#'+id);
 const F={q:'',cat:'',st:'',un:false,sort:'def'};
 
 function labels(){
   $('gpQ').placeholder=L('搜索名称 / 品牌 / 备注…','Search name / brand / note…');
-  $('gpUnL').textContent=L('仅未打包','Unpacked only');
+  $('gpUn').textContent=(F.un?'✅ ':'')+L('仅未打包','Unpacked only');
+  $('gpUn').classList.toggle('on',F.un);
   $('gpReset').textContent=L('重置','Reset');
   const opt=(v,zh,en)=>`<option value="${v}">${L(zh,en)}</option>`;
   $('gpSt').innerHTML=opt('','全部状态','All status')+opt('owned','已有','Owned')+opt('todo','待购','To buy');
-  $('gpSort').innerHTML=opt('def','默认顺序','Default')+opt('w','按总重 ↓','Weight ↓')+opt('p','按总价 ↓','Cost ↓')+opt('n','按名称','Name')+opt('c','按分类','Category');
+  $('gpSt').value=F.st;
+  $('gpSort').innerHTML=opt('def','默认顺序','Default')+opt('w','按总重 ↓','Weight ↓')
+    +opt('p','按总价 ↓','Cost ↓')+opt('n','按名称','Name')+opt('c','按分类','Category');
+  $('gpSort').value=F.sort;
   const cats=[...new Set(getItems().map(i=>i.cat).filter(Boolean))];
-  const cur=F.cat;
-  $('gpCat').innerHTML=opt('','全部分类','All categories')+cats.map(c=>`<option value="${c}">${c}</option>`).join('');
-  $('gpCat').value=cats.includes(cur)?cur:''; F.cat=$('gpCat').value;
+  $('gpCat').innerHTML=opt('','全部分类','All categories')
+    +cats.map(c=>`<option value="${c}">${c}</option>`).join('');
+  $('gpCat').value=cats.includes(F.cat)?F.cat:''; F.cat=$('gpCat').value;
 }
+
 bar.addEventListener('input',e=>{
   const id=e.target.id;
   if(id==='gpQ')F.q=e.target.value.trim().toLowerCase();
   if(id==='gpCat')F.cat=e.target.value;
   if(id==='gpSt')F.st=e.target.value;
   if(id==='gpSort')F.sort=e.target.value;
-  if(id==='gpUn')F.un=e.target.checked;
   sig=''; tick();
 });
-$('gpReset').onclick=()=>{F.q='';F.cat='';F.st='';F.un=false;F.sort='def';
-  $('gpQ').value='';$('gpSt').value='';$('gpSort').value='def';$('gpUn').checked=false;labels();sig='';tick();};
+bar.addEventListener('click',e=>{
+  const b=e.target.closest('#gpUn,#gpReset'); if(!b) return;
+  if(b.id==='gpUn'){ F.un=!F.un; }
+  else { F.q='';F.cat='';F.st='';F.un=false;F.sort='def'; $('gpQ').value=''; }
+  labels(); sig=''; tick();
+});
 
 /* ---- 过滤 / 排序 / 统计 ---- */
 function apply(){
-  const tb=getTbody(); if(!tb) return;
+  const rows=getRows(); if(!rows.length) return;
   const items=getItems();
-  const rows=[...tb.rows].filter(r=>r.cells.length>1);
-  if(!rows.length) return;
-  if(rows.some(r=>!r.dataset.gp)) rows.forEach((r,i)=>r.dataset.gp=i);   // 新渲染→按顺序绑定
   const hit=i=>{
     if(!i) return false;
     if(F.cat&&i.cat!==F.cat) return false;
@@ -832,29 +861,33 @@ function apply(){
     return true;
   };
   let shown=0,sw=0,sp=0;
-  rows.forEach(r=>{
-    const i=items[+r.dataset.gp], ok=hit(i);
+  rows.forEach((r,pos)=>{
+    const i=items[idxOf(r,pos)], ok=hit(i);
     r.style.display=ok?'':'none';
     if(ok){shown++;sw+=tot(i);sp+=cost(i);}
   });
   if(F.sort!=='def'){
-    const key={w:i=>-tot(i),p:i=>-cost(i),n:i=>(i.name||''),c:i=>(i.cat||'')}[F.sort];
-    rows.sort((a,b)=>{const x=key(items[+a.dataset.gp]||{}),y=key(items[+b.dataset.gp]||{});
-      return typeof x==='number'?x-y:String(x).localeCompare(String(y),LANG==='en'?'en':'zh');});
-    rows.forEach(r=>tb.appendChild(r));
+    const kf={w:i=>-tot(i),p:i=>-cost(i),n:i=>(i.name||''),c:i=>(i.cat||'')}[F.sort];
+    const parent=rows[0].parentNode;
+    [...rows].sort((a,b)=>{
+      const x=kf(items[idxOf(a,rows.indexOf(a))]||{}), y=kf(items[idxOf(b,rows.indexOf(b))]||{});
+      return typeof x==='number'?x-y:String(x).localeCompare(String(y),LANG==='en'?'en':'zh');
+    }).forEach(r=>parent.appendChild(r));
   }
-  /* 统计 + 目标进度 + 待购 */
   const all=getItems();
   const back=all.filter(i=>i.flag==='pack').reduce((a,i)=>a+tot(i),0);
   const todo=all.filter(i=>(i.status||'owned')==='todo');
   const target=num(curList().target);
-  const filtered=F.q||F.cat||F.st||F.un;
-  info.innerHTML=(filtered?`🔍 ${L('显示','Showing')} <b>${shown}</b>/${all.length} ${L('项','items')} · ${sw} g · ¥${sp.toFixed(0)}<br>`:'')
+  const on=F.q||F.cat||F.st||F.un;
+  info.innerHTML=(on?`🔍 ${L('显示','Showing')} <b>${shown}</b>/${all.length} ${L('项','items')} · ${sw} g · ¥${sp.toFixed(0)}<br>`:'')
     +`🎒 ${L('背包总重','Pack weight')} <b>${back} g</b>`
-    +(target?` / ${L('目标','target')} ${target} g ${back>target?`<span style="color:#e5484d">(${L('超出','over')} ${back-target} g)</span>`:`<span style="color:#30a46c">(${L('余量','left')} ${target-back} g)</span>`}`:'')
+    +(target?` / ${L('目标','target')} ${target} g `+(back>target
+      ?`<span style="color:var(--warn,#e5484d)">(${L('超出','over')} ${back-target} g)</span>`
+      :`<span style="color:var(--acc,#30a46c)">(${L('余量','left')} ${target-back} g)</span>`):'')
     +(todo.length?`<br>🛒 ${L('待购','To buy')} <b>${todo.length}</b> ${L('件','items')} · ${L('预计','est.')} ¥${todo.reduce((a,i)=>a+cost(i),0).toFixed(0)}`:'');
   if(target){pbWrap.style.display='';const r=Math.min(back/target,1);
-    pb.style.width=(r*100)+'%';pb.style.background=back>target?'#e5484d':r>.85?'#f5a524':'#30a46c';}
+    pb.style.width=(r*100)+'%';
+    pb.style.background=back>target?'var(--warn,#e5484d)':r>.85?'#f5a524':'var(--acc,#30a46c)';}
   else pbWrap.style.display='none';
 }
 
@@ -862,15 +895,15 @@ function apply(){
 let prev=new Map(),toast=null;
 function watchDelete(){
   const cur=new Map();
-  db.lists.forEach(l=>(l.items||[]).forEach((i,idx)=>cur.set(i.id,{i,l,idx})));
+  db.lists.forEach(l=>(l.items||[]).forEach((i,idx)=>cur.set(key(i,idx),{i,l,idx})));
   let gone=null;
   prev.forEach((v,k)=>{if(!cur.has(k))gone=v;});
   prev=cur;
   if(!gone) return;
   if(toast) toast.remove();
   toast=document.createElement('div');
-  toast.style.cssText='position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:9999;padding:10px 14px;border-radius:10px;background:#222;color:#fff;font-size:14px;box-shadow:0 4px 16px rgba(0,0,0,.3);display:flex;gap:12px;align-items:center';
-  toast.innerHTML=`<span>${L('已删除','Deleted')}「${gone.i.name}」</span><button style="background:none;border:1px solid #888;color:#fff;border-radius:6px;padding:4px 10px;cursor:pointer">${L('撤销','Undo')}</button>`;
+  toast.style.cssText='position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:9999;padding:10px 14px;border-radius:10px;background:var(--txt,#222);color:var(--card,#fff);font-size:14px;box-shadow:0 4px 16px rgba(0,0,0,.3);display:flex;gap:12px;align-items:center';
+  toast.innerHTML=`<span>${L('已删除','Deleted')}「${gone.i.name}」</span><button class="ghost sm" style="color:inherit;border-color:currentColor">${L('撤销','Undo')}</button>`;
   toast.querySelector('button').onclick=()=>{
     gone.l.items.splice(Math.min(gone.idx,gone.l.items.length),0,gone.i);
     save();redraw();toast.remove();toast=null;sig='';
@@ -879,18 +912,129 @@ function watchDelete(){
   setTimeout(()=>{if(toast){toast.remove();toast=null}},6000);
 }
 
-/* ---- 轮询同步（兼容任何 render 实现） ---- */
+/* ---- 轮询同步 ---- */
 let sig='';
 function tick(){
   mount(); if(!bar.parentNode) return;
   const items=getItems();
-  const s=[items.length,items.map(i=>i.id).join(','),LANG,F.q,F.cat,F.st,F.un,F.sort,db.activeId,getTbody()?.rows.length].join('|');
+  const s=[items.length,items.map((x,i)=>key(x,i)).join(','),getRows().length,
+           LANG,F.q,F.cat,F.st,F.un,F.sort,db.activeId].join('|');
   if(s===sig) return; sig=s;
   labels(); apply(); watchDelete();
 }
 setInterval(tick,250); tick();
 })();
 /* ================= 增强模块结束 ================= */
+
+ /* ================= 拖拽排序 + 批量操作 v1 ================= */
+(function(){
+if(window.__gearDrag) return; window.__gearDrag=1;
+const L=(zh,en)=>LANG==='en'?en:zh;
+const view=document.getElementById('view-gear')
+  ||document.querySelector('[id^="view-"]:not(#view-routes)')||document.body;
+const items=()=>{try{return curList().items||[]}catch(e){return []}};
+const redraw=()=>{['render','renderAll','draw','refresh'].some(n=>{if(typeof window[n]==='function'){window[n]();return true}})};
+const key=(it,i)=>it&&it.id!=null?String(it.id):'idx'+i;
+
+/* 找出装备行：优先 table，其次 data-id，其次常见 class */
+function rows(){
+  const t=view.querySelector('table');
+  if(t) return [...(t.querySelector('tbody')||t).rows].filter(r=>r.cells.length>1);
+  let e=[...view.querySelectorAll('[data-id]')];
+  if(!e.length) e=[...view.querySelectorAll('.item,.gear-item,.row,li')];
+  return e.filter(r=>r.querySelector('input,button')||r.textContent.trim());
+}
+/* 行 → 装备下标：有 data-id 就精确匹配，否则按顺序 */
+function idxOf(row,pos){
+  const list=items(), did=row.dataset.id;
+  if(did!=null){const k=list.findIndex(x=>String(x.id)===String(did)); if(k>=0) return k;}
+  return pos<list.length?pos:-1;
+}
+const filtered=()=>{const q=document.getElementById('gpQ'),c=document.getElementById('gpCat'),
+  s=document.getElementById('gpSt'),u=document.getElementById('gpUn'),o=document.getElementById('gpSort');
+  return (q&&q.value)||(c&&c.value)||(s&&s.value)||(u&&u.checked)||(o&&o.value&&o.value!=='def');};
+
+/* ---- 选择状态 ---- */
+const sel=new Set();
+const bar=document.createElement('div');
+bar.style.cssText='position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:9998;display:none;gap:8px;align-items:center;padding:10px 14px;border-radius:12px;background:var(--card,#222);color:var(--txt,#fff);border:1px solid var(--line,#444);box-shadow:0 6px 24px rgba(0,0,0,.25);font-size:14px;flex-wrap:wrap';
+document.body.appendChild(bar);
+const btn=(txt,fn)=>{const b=document.createElement('button');b.type='button';b.textContent=txt;
+  b.style.cssText='padding:5px 10px;border-radius:6px;border:1px solid var(--line,#888);background:transparent;color:inherit;cursor:pointer';
+  b.onclick=fn;return b;};
+function paintBar(){
+  if(!sel.size){bar.style.display='none';return;}
+  bar.style.display='flex'; bar.innerHTML='';
+  const n=document.createElement('span');
+  n.textContent=L(`已选 ${sel.size} 项`,`${sel.size} selected`); bar.appendChild(n);
+  const each=fn=>{items().forEach((it,i)=>{if(sel.has(key(it,i)))fn(it)});save();redraw();};
+  bar.appendChild(btn(L('标记已有','Mark owned'),()=>each(i=>i.status='owned')));
+  bar.appendChild(btn(L('标记待购','Mark to buy'),()=>each(i=>i.status='todo')));
+  bar.appendChild(btn(L('改分类','Category'),()=>{
+    const c=prompt(L('输入新分类名','New category name')); if(!c)return; each(i=>i.cat=c.trim());}));
+  bar.appendChild(btn(L('删除','Delete'),()=>{
+    if(!confirm(L(`删除选中的 ${sel.size} 项？`,`Delete ${sel.size} items?`)))return;
+    const l=curList(); l.items=l.items.filter((it,i)=>!sel.has(key(it,i)));
+    sel.clear();save();redraw();}));
+  bar.appendChild(btn(L('取消','Cancel'),()=>{sel.clear();sync();}));
+}
+
+/* ---- 拖拽 ---- */
+let dragKey=null;
+function move(fromKey,toKey){
+  const l=curList(),a=l.items;
+  const fi=a.findIndex((x,i)=>key(x,i)===fromKey), ti=a.findIndex((x,i)=>key(x,i)===toKey);
+  if(fi<0||ti<0||fi===ti)return;
+  a.splice(ti,0,a.splice(fi,1)[0]); save(); redraw();
+}
+
+/* ---- 注入控件 ---- */
+function inject(){
+  const rs=rows(), off=!!filtered();
+  rs.forEach((row,pos)=>{
+    const k=idxOf(row,pos); if(k<0)return;
+    const it=items()[k], kk=key(it,k);
+    row.dataset.gk=kk;
+    let box=row.querySelector('.gdBox');
+    if(!box){
+      box=document.createElement('input'); box.type='checkbox'; box.className='gdBox';
+      box.style.cssText='margin-right:6px;vertical-align:middle';
+      box.onclick=e=>{e.stopPropagation(); box.checked?sel.add(kk):sel.delete(kk); paintBar();};
+      const host=row.cells?row.cells[0]:row;
+      host.insertBefore(box,host.firstChild);
+    }
+    box.checked=sel.has(kk);
+    let h=row.querySelector('.gdHandle');
+    if(!h){
+      h=document.createElement('span'); h.className='gdHandle'; h.textContent='⠿';
+      h.style.cssText='cursor:grab;margin-right:6px;opacity:.55;user-select:none';
+      h.title=L('拖动排序','Drag to reorder');
+      const host=row.cells?row.cells[0]:row;
+      host.insertBefore(h,host.firstChild);
+      h.draggable=true;
+      h.addEventListener('dragstart',e=>{dragKey=kk;e.dataTransfer.effectAllowed='move';
+        try{e.dataTransfer.setData('text/plain',kk)}catch(_){}; row.style.opacity='.4';});
+      h.addEventListener('dragend',()=>{dragKey=null;row.style.opacity='';
+        rs.forEach(r=>r.style.borderTop='');});
+      row.addEventListener('dragover',e=>{if(!dragKey)return;e.preventDefault();
+        row.style.borderTop='2px solid var(--acc,#2f7d5d)';});
+      row.addEventListener('dragleave',()=>row.style.borderTop='');
+      row.addEventListener('drop',e=>{e.preventDefault();row.style.borderTop='';
+        if(dragKey)move(dragKey,kk);});
+    }
+    h.style.display=off?'none':'';
+    h.draggable=!off;
+  });
+}
+function sync(){ inject(); paintBar(); }
+let sig='';
+setInterval(()=>{
+  const s=[items().length,items().map((x,i)=>key(x,i)).join(','),rows().length,LANG,sel.size,filtered()].join('|');
+  if(s===sig)return; sig=s; sync();
+},250);
+sync();
+})();
+/* ================= 拖拽 + 批量 结束 ================= */
 
 </script>
 </body>
