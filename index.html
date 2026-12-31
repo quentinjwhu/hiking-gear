@@ -789,7 +789,7 @@ function mount(){
   const t=view.querySelector('table'); if(!t||bar.parentNode) return;
   t.parentNode.insertBefore(bar,t); bar.after(info); info.after(pbWrap);
 }
-const $=id=>document.getElementById(id);
+const $=id=>bar.querySelector('#'+id);
 const F={q:'',cat:'',st:'',un:false,sort:'def'};
 
 function labels(){
