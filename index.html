@@ -675,4 +675,54 @@ $('#csv').onclick=()=>{const L=curList();
    i.status==='todo'?t('todo'):t('owned'),i.link,i.note].map(v=>`"${String(v).replace(/"/g,'""')}"`).join(',')).join('\n');
  dl(L.name+'.csv','\ufeff'+head+body,'text/csv');};
 $('#md').onclick=()=>{const L=curList(),st=stats(L.items);
- let t2=`# ${L.name}\
+ let t2=`# ${L.name}\n\n${L.note||''}\n\n- ${t('mdBase')}: ${fmtW(st.base)}\n- ${t('mdPack')}: ${fmtW(st.pack)}\n- ${t('mdAll')}: ${fmtW(st.all)}\n- ${t('mdCost')}: ${fmtM(st.cost)}\n\n`;
+ t2+=`| ${t('thName')} | ${t('thCat')} | ${t('thBrand')} | ${t('thUnitW')} | ${t('thQty')} | ${t('thTotalW')} | ${t('thTotalP')} | ${t('thFlag')} |\n|---|---|---|---:|---:|---:|---:|---|\n`;
+ t2+=L.items.map(i=>`| ${i.name} | ${catLabel(i.cat)} | ${i.brand} | ${fmtW(i.weight)} | ${i.qty} | ${fmtW(tw(i))} | ${fmtM(tp(i))} | ${flagLabel(i.flag)} |`).join('\n');
+ dl(L.name+'.md',t2,'text/markdown');};
+$('#print').onclick=()=>window.print();
+$('#imp').onclick=()=>$('#file').click();
+$('#file').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();
+ r.onload=()=>{try{
+     const d=JSON.parse(r.result);
+     if(d&&Array.isArray(d.lists)){if(confirm(t('askImport'))){db=cleanDB(d);LANG=db.settings.lang;save();applyI18n();setTab(db.settings.tab);}}
+     else if(Array.isArray(d)){const l=cleanList({name:t('importedList'),items:d});db.lists.push(l);db.activeId=l.id;save();render();}
+     else throw 0;
+   }catch(err){alert(t('badFile'));}};
+ r.readAsText(f);e.target.value='';};
+ 
+/* 分享链接 */
+const enc=s=>{const b=new TextEncoder().encode(s);let x='';b.forEach(v=>x+=String.fromCharCode(v));return btoa(x).replace(/\+/g,'-').replace(/\//g,'_');};
+const dec=s=>{s=s.replace(/-/g,'+').replace(/_/g,'/');return new TextDecoder().decode(Uint8Array.from(atob(s),c=>c.charCodeAt(0)));};
+$('#share').onclick=async()=>{
+ if(!confirm(t('askShare')))return;
+ const url=location.origin+location.pathname+'#d='+enc(JSON.stringify(curList()));
+ $('#shareBox').innerHTML=esc(t('shareTip'))+'<br><a href="'+esc(url)+'">'+esc(url)+'</a>';
+ try{await navigator.clipboard.writeText(url);$('#shareBox').innerHTML+='<br>'+esc(t('copied'));}catch(e){}
+};
+function readHash(){const m=location.hash.match(/d=([^&]+)/);if(!m)return;
+ try{const l=cleanList(JSON.parse(dec(m[1])));l.id=uid();l.name=l.name+t('sharedSuffix');
+   db.lists.push(l);db.activeId=l.id;save();}catch(e){}
+ history.replaceState(null,'',location.pathname);}
+ 
+/* 仓库云端数据 */
+function fromRepo(ask){
+ fetch('data.json?t='+Date.now()).then(r=>r.ok?r.json():null).then(d=>{
+   if(!d)return ask&&alert(t('noRepo'));
+   if(ask&&!confirm(t('askRepo')))return;
+   if(Array.isArray(d)){const b=defaultDB();b.lists=[cleanList({name:t('repoList'),items:d})];b.activeId=b.lists[0].id;db=b;}
+   else db=cleanDB(d);
+   LANG=db.settings.lang;save();applyI18n();
+ }).catch(()=>ask&&alert(t('repoFail')));
+}
+$('#repo').onclick=()=>fromRepo(true);
+ 
+/* ============ 启动 ============ */
+readHash();
+applyI18n();
+setTab(db.settings.tab);
+if(!hadLocal){save();fromRepo(false);}
+if(window.matchMedia){const mq=matchMedia('(prefers-color-scheme:dark)');
+ mq.addEventListener?mq.addEventListener('change',renderChart):mq.addListener(renderChart);}
+</script>
+</body>
+</html>
