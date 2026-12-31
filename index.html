@@ -751,7 +751,147 @@ document.addEventListener('click',()=>{ setTimeout(()=>{
   _lastLang=LANG; localizeSample(); save(); _redraw();
 },0); },true);
 /* ===== 新增结束 ===== */
- 
+
+ /* ================= 装备清单增强模块 v1 ================= */
+(function(){
+if(window.__gearPlus) return; window.__gearPlus=1;
+
+const L=(zh,en)=>LANG==='en'?en:zh;
+const view=document.getElementById('view-gear')||document.querySelector('[id^="view-"]');
+if(!view) return;
+const getItems=()=>{try{return curList().items||[]}catch(e){return []}};
+const getTbody=()=>{const t=view.querySelector('table');return t?(t.querySelector('tbody')||t):null};
+const redraw=()=>{['render','renderAll','draw','refresh'].some(n=>{if(typeof window[n]==='function'){window[n]();return true}})};
+const num=n=>Number(n)||0;
+const tot=i=>num(i.weight)*num(i.qty||1);
+const cost=i=>num(i.price)*num(i.qty||1);
+const packed=i=>!!(i.packed||i.done||i.checked);
+
+/* ---- 工具条 ---- */
+const bar=document.createElement('div');
+bar.style.cssText='display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0';
+bar.innerHTML=`
+<input id="gpQ" type="search" style="flex:1;min-width:140px;padding:6px 8px;border:1px solid var(--line,#ccc);border-radius:6px;background:var(--bg,#fff);color:inherit">
+<select id="gpCat" style="padding:6px;border-radius:6px;border:1px solid var(--line,#ccc);background:var(--bg,#fff);color:inherit"></select>
+<select id="gpSt" style="padding:6px;border-radius:6px;border:1px solid var(--line,#ccc);background:var(--bg,#fff);color:inherit"></select>
+<select id="gpSort" style="padding:6px;border-radius:6px;border:1px solid var(--line,#ccc);background:var(--bg,#fff);color:inherit"></select>
+<label style="display:flex;align-items:center;gap:4px;font-size:13px"><input id="gpUn" type="checkbox"><span id="gpUnL"></span></label>
+<button id="gpReset" type="button" style="padding:6px 10px;border-radius:6px;border:1px solid var(--line,#ccc);background:transparent;color:inherit;cursor:pointer"></button>`;
+const info=document.createElement('div');
+info.style.cssText='font-size:13px;margin:6px 0;line-height:1.7';
+const pbWrap=document.createElement('div');
+pbWrap.style.cssText='height:8px;border-radius:4px;background:var(--line,#ddd);overflow:hidden;margin:4px 0 10px';
+const pb=document.createElement('div');
+pb.style.cssText='height:100%;width:0;transition:width .3s';
+pbWrap.appendChild(pb);
+
+function mount(){
+  const t=view.querySelector('table'); if(!t||bar.parentNode) return;
+  t.parentNode.insertBefore(bar,t); bar.after(info); info.after(pbWrap);
+}
+const $=id=>document.getElementById(id);
+const F={q:'',cat:'',st:'',un:false,sort:'def'};
+
+function labels(){
+  $('gpQ').placeholder=L('搜索名称 / 品牌 / 备注…','Search name / brand / note…');
+  $('gpUnL').textContent=L('仅未打包','Unpacked only');
+  $('gpReset').textContent=L('重置','Reset');
+  const opt=(v,zh,en)=>`<option value="${v}">${L(zh,en)}</option>`;
+  $('gpSt').innerHTML=opt('','全部状态','All status')+opt('owned','已有','Owned')+opt('todo','待购','To buy');
+  $('gpSort').innerHTML=opt('def','默认顺序','Default')+opt('w','按总重 ↓','Weight ↓')+opt('p','按总价 ↓','Cost ↓')+opt('n','按名称','Name')+opt('c','按分类','Category');
+  const cats=[...new Set(getItems().map(i=>i.cat).filter(Boolean))];
+  const cur=F.cat;
+  $('gpCat').innerHTML=opt('','全部分类','All categories')+cats.map(c=>`<option value="${c}">${c}</option>`).join('');
+  $('gpCat').value=cats.includes(cur)?cur:''; F.cat=$('gpCat').value;
+}
+bar.addEventListener('input',e=>{
+  const id=e.target.id;
+  if(id==='gpQ')F.q=e.target.value.trim().toLowerCase();
+  if(id==='gpCat')F.cat=e.target.value;
+  if(id==='gpSt')F.st=e.target.value;
+  if(id==='gpSort')F.sort=e.target.value;
+  if(id==='gpUn')F.un=e.target.checked;
+  sig=''; tick();
+});
+$('gpReset').onclick=()=>{F.q='';F.cat='';F.st='';F.un=false;F.sort='def';
+  $('gpQ').value='';$('gpSt').value='';$('gpSort').value='def';$('gpUn').checked=false;labels();sig='';tick();};
+
+/* ---- 过滤 / 排序 / 统计 ---- */
+function apply(){
+  const tb=getTbody(); if(!tb) return;
+  const items=getItems();
+  const rows=[...tb.rows].filter(r=>r.cells.length>1);
+  if(!rows.length) return;
+  if(rows.some(r=>!r.dataset.gp)) rows.forEach((r,i)=>r.dataset.gp=i);   // 新渲染→按顺序绑定
+  const hit=i=>{
+    if(!i) return false;
+    if(F.cat&&i.cat!==F.cat) return false;
+    if(F.st&&(i.status||'owned')!==F.st) return false;
+    if(F.un&&packed(i)) return false;
+    if(F.q&&!(`${i.name||''} ${i.brand||''} ${i.note||''}`.toLowerCase().includes(F.q))) return false;
+    return true;
+  };
+  let shown=0,sw=0,sp=0;
+  rows.forEach(r=>{
+    const i=items[+r.dataset.gp], ok=hit(i);
+    r.style.display=ok?'':'none';
+    if(ok){shown++;sw+=tot(i);sp+=cost(i);}
+  });
+  if(F.sort!=='def'){
+    const key={w:i=>-tot(i),p:i=>-cost(i),n:i=>(i.name||''),c:i=>(i.cat||'')}[F.sort];
+    rows.sort((a,b)=>{const x=key(items[+a.dataset.gp]||{}),y=key(items[+b.dataset.gp]||{});
+      return typeof x==='number'?x-y:String(x).localeCompare(String(y),LANG==='en'?'en':'zh');});
+    rows.forEach(r=>tb.appendChild(r));
+  }
+  /* 统计 + 目标进度 + 待购 */
+  const all=getItems();
+  const back=all.filter(i=>i.flag==='pack').reduce((a,i)=>a+tot(i),0);
+  const todo=all.filter(i=>(i.status||'owned')==='todo');
+  const target=num(curList().target);
+  const filtered=F.q||F.cat||F.st||F.un;
+  info.innerHTML=(filtered?`🔍 ${L('显示','Showing')} <b>${shown}</b>/${all.length} ${L('项','items')} · ${sw} g · ¥${sp.toFixed(0)}<br>`:'')
+    +`🎒 ${L('背包总重','Pack weight')} <b>${back} g</b>`
+    +(target?` / ${L('目标','target')} ${target} g ${back>target?`<span style="color:#e5484d">(${L('超出','over')} ${back-target} g)</span>`:`<span style="color:#30a46c">(${L('余量','left')} ${target-back} g)</span>`}`:'')
+    +(todo.length?`<br>🛒 ${L('待购','To buy')} <b>${todo.length}</b> ${L('件','items')} · ${L('预计','est.')} ¥${todo.reduce((a,i)=>a+cost(i),0).toFixed(0)}`:'');
+  if(target){pbWrap.style.display='';const r=Math.min(back/target,1);
+    pb.style.width=(r*100)+'%';pb.style.background=back>target?'#e5484d':r>.85?'#f5a524':'#30a46c';}
+  else pbWrap.style.display='none';
+}
+
+/* ---- 撤销删除 ---- */
+let prev=new Map(),toast=null;
+function watchDelete(){
+  const cur=new Map();
+  db.lists.forEach(l=>(l.items||[]).forEach((i,idx)=>cur.set(i.id,{i,l,idx})));
+  let gone=null;
+  prev.forEach((v,k)=>{if(!cur.has(k))gone=v;});
+  prev=cur;
+  if(!gone) return;
+  if(toast) toast.remove();
+  toast=document.createElement('div');
+  toast.style.cssText='position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:9999;padding:10px 14px;border-radius:10px;background:#222;color:#fff;font-size:14px;box-shadow:0 4px 16px rgba(0,0,0,.3);display:flex;gap:12px;align-items:center';
+  toast.innerHTML=`<span>${L('已删除','Deleted')}「${gone.i.name}」</span><button style="background:none;border:1px solid #888;color:#fff;border-radius:6px;padding:4px 10px;cursor:pointer">${L('撤销','Undo')}</button>`;
+  toast.querySelector('button').onclick=()=>{
+    gone.l.items.splice(Math.min(gone.idx,gone.l.items.length),0,gone.i);
+    save();redraw();toast.remove();toast=null;sig='';
+  };
+  document.body.appendChild(toast);
+  setTimeout(()=>{if(toast){toast.remove();toast=null}},6000);
+}
+
+/* ---- 轮询同步（兼容任何 render 实现） ---- */
+let sig='';
+function tick(){
+  mount(); if(!bar.parentNode) return;
+  const items=getItems();
+  const s=[items.length,items.map(i=>i.id).join(','),LANG,F.q,F.cat,F.st,F.un,F.sort,db.activeId,getTbody()?.rows.length].join('|');
+  if(s===sig) return; sig=s;
+  labels(); apply(); watchDelete();
+}
+setInterval(tick,250); tick();
+})();
+/* ================= 增强模块结束 ================= */
+
 </script>
 </body>
 </html>
