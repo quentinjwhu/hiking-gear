@@ -342,7 +342,7 @@ const FLAG={pack:'flagPack',worn:'flagWorn',consumable:'flagCons'};
 const flagLabel=f=>t(FLAG[f]||'flagPack');
 const $=s=>document.querySelector(s);
 const uid=()=>Math.random().toString(36).slice(2,9);
-const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const num=v=>{const n=parseFloat(v);return isFinite(n)&&n>0?n:0;};
 const safeLink=v=>{const s=String(v||'').trim();return /^https?:\/\//i.test(s)?s:'';};
 const tw=i=>i.weight*i.qty, tp=i=>i.price*i.qty;
@@ -830,7 +830,7 @@ function mount(){
   if(bar.parentNode) return;
   const a=view.querySelector('table')
     ||view.querySelector('#gearBody,#items,#listBody')
-    ||view.querySelector('h2')?.nextElementSibling
+    ||(view.querySelector('h2')||{}).nextElementSibling
     ||view.firstElementChild;
   if(a&&a.parentNode) a.parentNode.insertBefore(bar,a); else view.appendChild(bar);
   bar.after(info); info.after(pbWrap);
