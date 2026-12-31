@@ -726,6 +726,32 @@ setTab(db.settings.tab);
 if(!hadLocal){save();fromRepo(false);}
 if(window.matchMedia){const mq=matchMedia('(prefers-color-scheme:dark)');
  mq.addEventListener?mq.addEventListener('change',renderChart):mq.addListener(renderChart);}
+
+ /* ===== 示例清单双语切换（新增） ===== */
+function localizeSample(){
+  db.lists.forEach(l=>{
+    ['sampleName','sampleNote'].forEach(k=>{
+      if(l.name===I18N.zh[k]||l.name===I18N.en[k]) l.name=t(k);
+      if(l.note===I18N.zh[k]||l.note===I18N.en[k]) l.note=t(k);
+    });
+    (l.items||[]).forEach(it=>{
+      const s=SAMPLE.find(x=>x.nzh===it.name||x.nen===it.name);
+      if(!s) return;
+      it.name = LANG==='en' ? s.nen : s.nzh;
+      if(it.brand===(s.bzh||'')||it.brand===(s.ben||''))
+        it.brand = LANG==='en' ? (s.ben||'') : (s.bzh||'');
+    });
+  });
+}
+function _redraw(){ if(typeof render==='function')render(); else if(typeof renderAll==='function')renderAll(); }
+localizeSample(); save(); _redraw();          // 打开页面时先按当前语言修正一次
+let _lastLang=LANG;
+document.addEventListener('click',()=>{ setTimeout(()=>{
+  if(LANG===_lastLang) return;                // 语言没变就不管
+  _lastLang=LANG; localizeSample(); save(); _redraw();
+},0); },true);
+/* ===== 新增结束 ===== */
+ 
 </script>
 </body>
 </html>
