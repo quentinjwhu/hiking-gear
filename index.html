@@ -866,13 +866,11 @@ function apply(){
     r.style.display=ok?'':'none';
     if(ok){shown++;sw+=tot(i);sp+=cost(i);}
   });
-  if(F.sort!=='def'){
+if(F.sort!=='def'){
     const kf={w:i=>-tot(i),p:i=>-cost(i),n:i=>(i.name||''),c:i=>(i.cat||'')}[F.sort];
-    const parent=rows[0].parentNode;
-    [...rows].sort((a,b)=>{
-      const x=kf(items[idxOf(a,rows.indexOf(a))]||{}), y=kf(items[idxOf(b,rows.indexOf(b))]||{});
-      return typeof x==='number'?x-y:String(x).localeCompare(String(y),LANG==='en'?'en':'zh');
-    }).forEach(r=>parent.appendChild(r));
+    curList().items.sort((a,b)=>{const x=kf(a),y=kf(b);
+      return typeof x==='number'?x-y:String(x).localeCompare(String(y),LANG==='en'?'en':'zh');});
+    save(); redraw();
   }
   const all=getItems();
   const back=all.filter(i=>i.flag==='pack').reduce((a,i)=>a+tot(i),0);
@@ -926,7 +924,7 @@ setInterval(tick,250); tick();
 })();
 /* ================= 增强模块结束 ================= */
 
- /* ================= 拖拽排序 + 批量操作 v1 ================= */
+/* ================= 拖拽排序 + 批量操作 v2 ================= */
 (function(){
 if(window.__gearDrag) return; window.__gearDrag=1;
 const L=(zh,en)=>LANG==='en'?en:zh;
@@ -936,15 +934,13 @@ const items=()=>{try{return curList().items||[]}catch(e){return []}};
 const redraw=()=>{['render','renderAll','draw','refresh'].some(n=>{if(typeof window[n]==='function'){window[n]();return true}})};
 const key=(it,i)=>it&&it.id!=null?String(it.id):'idx'+i;
 
-/* 找出装备行：优先 table，其次 data-id，其次常见 class */
 function rows(){
   const t=view.querySelector('table');
-  if(t) return [...(t.querySelector('tbody')||t).rows].filter(r=>r.cells.length>1);
+  if(t) return [...(t.querySelector('tbody')||t).rows].filter(r=>r.cells.length>1&&!r.classList.contains('gdHeadRow'));
   let e=[...view.querySelectorAll('[data-id]')];
   if(!e.length) e=[...view.querySelectorAll('.item,.gear-item,.row,li')];
   return e.filter(r=>r.querySelector('input,button')||r.textContent.trim());
 }
-/* 行 → 装备下标：有 data-id 就精确匹配，否则按顺序 */
 function idxOf(row,pos){
   const list=items(), did=row.dataset.id;
   if(did!=null){const k=list.findIndex(x=>String(x.id)===String(did)); if(k>=0) return k;}
@@ -952,16 +948,27 @@ function idxOf(row,pos){
 }
 const filtered=()=>{const q=document.getElementById('gpQ'),c=document.getElementById('gpCat'),
   s=document.getElementById('gpSt'),u=document.getElementById('gpUn'),o=document.getElementById('gpSort');
-  return (q&&q.value)||(c&&c.value)||(s&&s.value)||(u&&u.checked)||(o&&o.value&&o.value!=='def');};
+  return !!((q&&q.value)||(c&&c.value)||(s&&s.value)||(u&&u.classList.contains('on'))||(o&&o.value&&o.value!=='def'));};
+
+/* ---- 表头补一格，保持列对齐 ---- */
+function fixHead(){
+  const t=view.querySelector('table'); if(!t) return;
+  const hr=t.querySelector('thead tr')||t.rows[0];
+  if(!hr||!hr.cells||hr.querySelector('.gdCell')) return;
+  if(hr.cells.length<=1) return;
+  const th=document.createElement(hr.cells[0].tagName);
+  th.className='gdCell'; th.style.width='48px'; th.textContent='';
+  hr.insertBefore(th,hr.firstChild);
+}
 
 /* ---- 选择状态 ---- */
 const sel=new Set();
 const bar=document.createElement('div');
-bar.style.cssText='position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:9998;display:none;gap:8px;align-items:center;padding:10px 14px;border-radius:12px;background:var(--card,#222);color:var(--txt,#fff);border:1px solid var(--line,#444);box-shadow:0 6px 24px rgba(0,0,0,.25);font-size:14px;flex-wrap:wrap';
+bar.className='noprint';
+bar.style.cssText='position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:9998;display:none;gap:8px;align-items:center;padding:10px 14px;border-radius:12px;background:var(--card,#fff);color:var(--txt,#222);border:1px solid var(--line,#ccc);box-shadow:0 6px 24px rgba(0,0,0,.25);font-size:14px;flex-wrap:wrap';
 document.body.appendChild(bar);
 const btn=(txt,fn)=>{const b=document.createElement('button');b.type='button';b.textContent=txt;
-  b.style.cssText='padding:5px 10px;border-radius:6px;border:1px solid var(--line,#888);background:transparent;color:inherit;cursor:pointer';
-  b.onclick=fn;return b;};
+  b.className='ghost sm'; b.onclick=fn; return b;};
 function paintBar(){
   if(!sel.size){bar.style.display='none';return;}
   bar.style.display='flex'; bar.innerHTML='';
@@ -982,48 +989,64 @@ function paintBar(){
 /* ---- 拖拽 ---- */
 let dragKey=null;
 function move(fromKey,toKey){
-  const l=curList(),a=l.items;
+  const a=curList().items;
   const fi=a.findIndex((x,i)=>key(x,i)===fromKey), ti=a.findIndex((x,i)=>key(x,i)===toKey);
   if(fi<0||ti<0||fi===ti)return;
   a.splice(ti,0,a.splice(fi,1)[0]); save(); redraw();
 }
 
-/* ---- 注入控件 ---- */
+/* ---- 注入控件（独立单元格，不挤原列） ---- */
 function inject(){
-  const rs=rows(), off=!!filtered();
+  fixHead();
+  const rs=rows(), off=filtered();
   rs.forEach((row,pos)=>{
     const k=idxOf(row,pos); if(k<0)return;
-    const it=items()[k], kk=key(it,k);
+    const kk=key(items()[k],k);
     row.dataset.gk=kk;
-    let box=row.querySelector('.gdBox');
+
+    /* 找/建专用容器 */
+    let host=row.querySelector('.gdCell');
+    if(!host){
+      if(row.cells){                       // 标准表格：新增一个 td
+        host=document.createElement('td');
+        host.className='gdCell';
+        host.style.cssText='width:48px;white-space:nowrap;padding:2px 4px;text-align:left';
+        row.insertBefore(host,row.firstChild);
+      }else{                               // 非表格：浮在行左侧，不占布局
+        host=document.createElement('span');
+        host.className='gdCell';
+        host.style.cssText='display:inline-flex;gap:4px;align-items:center;margin-right:6px';
+        row.insertBefore(host,row.firstChild);
+      }
+    }
+
+    let box=host.querySelector('.gdBox');
     if(!box){
       box=document.createElement('input'); box.type='checkbox'; box.className='gdBox';
-      box.style.cssText='margin-right:6px;vertical-align:middle';
+      box.style.cssText='margin:0;vertical-align:middle';
       box.onclick=e=>{e.stopPropagation(); box.checked?sel.add(kk):sel.delete(kk); paintBar();};
-      const host=row.cells?row.cells[0]:row;
-      host.insertBefore(box,host.firstChild);
+      host.appendChild(box);
     }
     box.checked=sel.has(kk);
-    let h=row.querySelector('.gdHandle');
+
+    let h=host.querySelector('.gdHandle');
     if(!h){
       h=document.createElement('span'); h.className='gdHandle'; h.textContent='⠿';
-      h.style.cssText='cursor:grab;margin-right:6px;opacity:.55;user-select:none';
+      h.style.cssText='cursor:grab;opacity:.5;user-select:none;font-size:13px';
       h.title=L('拖动排序','Drag to reorder');
-      const host=row.cells?row.cells[0]:row;
-      host.insertBefore(h,host.firstChild);
-      h.draggable=true;
+      host.appendChild(h);
       h.addEventListener('dragstart',e=>{dragKey=kk;e.dataTransfer.effectAllowed='move';
         try{e.dataTransfer.setData('text/plain',kk)}catch(_){}; row.style.opacity='.4';});
       h.addEventListener('dragend',()=>{dragKey=null;row.style.opacity='';
-        rs.forEach(r=>r.style.borderTop='');});
+        rows().forEach(r=>r.style.boxShadow='');});
       row.addEventListener('dragover',e=>{if(!dragKey)return;e.preventDefault();
-        row.style.borderTop='2px solid var(--acc,#2f7d5d)';});
-      row.addEventListener('dragleave',()=>row.style.borderTop='');
-      row.addEventListener('drop',e=>{e.preventDefault();row.style.borderTop='';
+        row.style.boxShadow='inset 0 2px 0 var(--acc,#2f7d5d)';});
+      row.addEventListener('dragleave',()=>row.style.boxShadow='');
+      row.addEventListener('drop',e=>{e.preventDefault();row.style.boxShadow='';
         if(dragKey)move(dragKey,kk);});
     }
-    h.style.display=off?'none':'';
     h.draggable=!off;
+    h.style.visibility=off?'hidden':'visible';
   });
 }
 function sync(){ inject(); paintBar(); }
@@ -1034,7 +1057,7 @@ setInterval(()=>{
 },250);
 sync();
 })();
-/* ================= 拖拽 + 批量 结束 ================= */
+/* ================= 拖拽 + 批量 v2 结束 ================= */
 
 </script>
 </body>
