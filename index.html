@@ -1,0 +1,2225 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>徒步手册 · Hiking Handbook</title>
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="Handbook">
+<style>
+:root{--bg:#eef2f0;--card:#ffffff;--line:#e2e8e5;--txt:#1a2332;--sub:#6b7280;--acc:#2f7d5d;--warn:#c2410c;--soft:#eef3f0;
+  --glass-bg:rgba(255,255,255,.78);--glass-border:rgba(255,255,255,.5);--glass-shadow:rgba(15,23,42,.08);
+  --nav-h:64px;--safe-b:env(safe-area-inset-bottom,0px);--radius:14px;--shadow:0 4px 18px rgba(15,23,42,.04)}
+@media (prefers-color-scheme:dark){:root{--bg:#101416;--card:#1a2024;--line:#2a3338;--txt:#e8eef0;--sub:#9aa5aa;--acc:#4fb286;--warn:#f97316;--soft:#232b2e;
+  --glass-bg:rgba(26,32,36,.82);--glass-border:rgba(255,255,255,.07);--glass-shadow:rgba(0,0,0,.4);--shadow:0 6px 20px rgba(0,0,0,.28)}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font:15px/1.6 system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;padding-bottom:calc(var(--nav-h) + var(--safe-b) + 24px);-webkit-font-smoothing:antialiased}
+.wrap{max-width:1100px;margin:0 auto;padding:12px 14px 8px;overflow-x:hidden}
+html,body{overflow-x:hidden;max-width:100%}
+h1{font-size:20px;margin:4px 0}h2{font-size:15px;margin:0 0 10px;font-weight:650;letter-spacing:-.01em}
+.sub,.mini{color:var(--sub);font-size:12px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px;margin-bottom:12px;box-shadow:var(--shadow)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:end}
+.row>div{flex:1 1 130px}
+label{display:block;font-size:12px;color:var(--sub);margin-bottom:3px}
+input,select,textarea,button{font:inherit;width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--txt);transition:border-color .15s,box-shadow .15s}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px rgba(47,125,93,.12)}
+textarea{resize:vertical;min-height:52px}
+button{cursor:pointer;background:var(--acc);color:#fff;border-color:var(--acc);white-space:nowrap;font-weight:600}
+button:active{transform:scale(.98)}
+button.ghost{background:var(--card);color:var(--txt);border-color:var(--line);font-weight:500}
+button.sm{width:auto;padding:6px 12px;font-size:13px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px;box-shadow:var(--shadow)}
+.card b{display:block;font-size:19px;font-weight:700;letter-spacing:-.02em}.card span{font-size:12px;color:var(--sub)}
+.card.hl{border-color:rgba(47,125,93,.35)}
+form.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:8px;align-items:end}
+#mileForm{display:flex;flex-direction:column;gap:10px;width:100%;max-width:100%;min-width:0}
+#mileForm>div{min-width:0;width:100%;max-width:100%;overflow:hidden}
+#mileForm input[type="date"],
+#mileForm input[type="number"]{
+  display:block;width:100%;max-width:100%;min-width:0;box-sizing:border-box;
+  -webkit-appearance:none;appearance:none;
+}
+#mileForm input[type="date"]{
+  text-align:left;line-height:1.4;min-height:42px;padding-left:12px;padding-right:12px;
+}
+#mileForm input[type="date"]::-webkit-date-and-time-value{
+  text-align:left;min-width:0;width:100%;margin:0;
+}
+#mileForm .mile-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%}
+#dataSub-log .panel{overflow:hidden;max-width:100%}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:7px 6px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+th{font-size:12px;color:var(--sub);font-weight:600}
+.num{text-align:right}
+.tag{font-size:11px;padding:1px 7px;border-radius:99px;background:var(--soft);color:var(--acc)}
+.tag.w{color:var(--warn)}
+.bar{height:7px;min-width:60px;background:var(--soft);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--acc)}
+.bar i.over{background:var(--warn)}
+.op{color:var(--acc);cursor:pointer;margin-right:8px;font-size:13px}
+.op.del{color:var(--warn)}
+tr.done td{opacity:.45}
+input.ck{width:22px;height:22px;padding:0;accent-color:var(--acc);cursor:pointer}
+a{color:var(--acc)}
+.note{font-size:12px;color:var(--sub);white-space:normal;max-width:260px}
+.notice{display:flex;gap:8px;align-items:flex-start;background:#fff7ed;border:1px solid #fed7aa;color:#9a3412;border-radius:10px;padding:9px 12px;font-size:13px;line-height:1.55;margin:10px 0}
+.notice b{color:#7c2d12}
+@media (prefers-color-scheme:dark){.notice{background:#2a2118;border-color:#5b4426;color:#fbbf24}.notice b{color:#fcd34d}}
+#pie{display:flex;justify-content:center}
+#pie svg{width:100%;height:auto;max-width:470px;display:block}
+#pie path{transition:opacity .15s}
+#pie path:hover{opacity:.78;cursor:default}
+.head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.lang{display:flex;gap:4px;margin-left:auto}
+.lang button{width:auto;padding:4px 11px;font-size:12px}
+.lang button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.hidden{display:none!important}
+.empty{border:1px dashed var(--line);border-radius:10px;padding:30px 16px;text-align:center;color:var(--sub);font-size:13px;line-height:1.9}
+
+/* ===== Bottom nav · liquid glass · pill ===== */
+.bottom-nav{
+  position:fixed;left:12px;right:12px;bottom:calc(8px + var(--safe-b));z-index:1000;
+  height:var(--nav-h);
+  padding:4px;
+  display:flex;align-items:stretch;justify-content:space-between;gap:0;
+  background:var(--glass-bg);
+  -webkit-backdrop-filter:blur(22px) saturate(180%);
+  backdrop-filter:blur(22px) saturate(180%);
+  border:1px solid var(--glass-border);
+  border-radius:999px;
+  box-shadow:0 8px 32px var(--glass-shadow);
+  overflow:hidden;
+}
+.bottom-nav button{
+  flex:1;min-width:0;margin:0;padding:6px 2px 5px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  background:transparent;border:none;border-radius:999px;color:var(--sub);
+  font-size:10px;line-height:1.15;font-weight:500;cursor:pointer;
+  transition:color .15s,background .15s,transform .12s;
+  -webkit-tap-highlight-color:transparent;
+}
+.bottom-nav button .ico{
+  width:32px;height:32px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:17px;line-height:1;filter:grayscale(.2);
+  transition:filter .15s,transform .15s,background .15s;
+  background:transparent;
+}
+.bottom-nav button.on{
+  color:var(--acc);
+  background:rgba(47,125,93,.14);
+}
+.bottom-nav button.on .ico{filter:none;background:transparent}
+@media (prefers-color-scheme:dark){
+  .bottom-nav button.on{background:rgba(79,178,134,.18)}
+}
+.bottom-nav button:active{transform:scale(.97)}
+#target,#unit,#cur{height:40px;min-height:40px;box-sizing:border-box}
+
+/* ===== 总览 · 排行榜动画 ===== */
+@keyframes lb-in{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes lb-glow{0%,100%{box-shadow:0 0 0 0 rgba(47,125,93,.0)}50%{box-shadow:0 8px 28px rgba(47,125,93,.18)}}
+@keyframes lb-shimmer{0%{background-position:0% 50%}100%{background-position:200% 50%}}
+.lb-wrap{overflow:hidden}
+.lb-hero{
+  position:relative;border-radius:16px;padding:18px 16px 16px;margin-bottom:14px;
+  background:linear-gradient(135deg,rgba(47,125,93,.16),rgba(47,125,93,.04) 55%,transparent);
+  border:1px solid rgba(47,125,93,.22);
+  animation:lb-in .45s ease both, lb-glow 3.2s ease-in-out infinite;
+}
+.lb-hero .lb-rank-badge{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:42px;height:42px;border-radius:50%;font-weight:800;font-size:16px;
+  background:var(--acc);color:#fff;margin-bottom:10px;
+}
+.lb-hero .lb-name{font-size:18px;font-weight:700;letter-spacing:-.02em}
+.lb-hero .lb-meta{font-size:12px;color:var(--sub);margin-top:4px}
+.lb-hero .lb-pts{font-size:28px;font-weight:800;letter-spacing:-.03em;margin-top:8px;color:var(--acc)}
+.lb-hero .lb-pts span{font-size:13px;font-weight:600;color:var(--sub);margin-left:4px}
+.lb-list{display:flex;flex-direction:column;gap:8px}
+.lb-row{
+  display:flex;align-items:center;gap:10px;padding:12px 12px;
+  border-radius:14px;border:1px solid var(--line);background:var(--card);
+  animation:lb-in .4s ease both;
+}
+.lb-row.me{border-color:rgba(47,125,93,.35);background:rgba(47,125,93,.06)}
+.lb-row .lb-pos{
+  width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-size:12px;font-weight:700;background:var(--soft);color:var(--sub);flex-shrink:0;
+}
+.lb-row.top1 .lb-pos{background:linear-gradient(135deg,#f5d76e,#e6b422);color:#5c4300}
+.lb-row.top2 .lb-pos{background:linear-gradient(135deg,#e8eef2,#b8c4ce);color:#3d4a55}
+.lb-row.top3 .lb-pos{background:linear-gradient(135deg,#e8b89a,#c47a4a);color:#4a2e18}
+.lb-row .lb-info{flex:1;min-width:0}
+.lb-row .lb-info b{display:block;font-size:14px}
+.lb-row .lb-info .mini{margin-top:1px}
+.lb-row .lb-score{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+.lb-row .lb-score .mini{font-weight:500}
+.lb-empty{
+  text-align:center;padding:28px 16px;border:1px dashed var(--line);border-radius:14px;
+  color:var(--sub);font-size:13px;line-height:1.7;
+  animation:lb-in .4s ease both;
+}
+.lb-foot{margin-top:12px;font-size:12px;color:var(--sub);line-height:1.55;animation:lb-in .5s ease both}
+.lb-bar{
+  height:4px;border-radius:99px;background:var(--soft);overflow:hidden;margin-top:10px;
+}
+.lb-bar>i{
+  display:block;height:100%;width:var(--w,40%);border-radius:99px;
+  background:linear-gradient(90deg,var(--acc),#6bc4a0,var(--acc));
+  background-size:200% 100%;
+  animation:lb-shimmer 2.2s linear infinite;
+}
+.quick-form .core{display:grid;grid-template-columns:1fr;gap:10px;align-items:end}
+.quick-form .core .name{grid-column:1/-1}
+.quick-form .core .submit-row{margin-top:4px}
+.quick-form .core .submit-row button{width:100%}
+@media (min-width:560px){
+  .quick-form .core{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .quick-form .core .submit-row{grid-column:1/-1}
+}
+
+/* ===== Mode picker cards ===== */
+.mode-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(148px,1fr));gap:12px;margin-top:4px}
+.mode-card{
+  position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:8px;
+  padding:16px 14px 14px;border-radius:16px;border:1px solid var(--line);
+  background:var(--card);cursor:pointer;text-align:left;width:100%;
+  transition:transform .15s,box-shadow .15s,border-color .15s;
+  -webkit-tap-highlight-color:transparent;
+}
+.mode-card:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.08);border-color:var(--acc)}
+.mode-card:active{transform:scale(.98)}
+.mode-card.on{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
+.mode-card .m-ico{font-size:28px;line-height:1}
+.mode-card .m-name{font-size:15px;font-weight:650;color:var(--txt);padding-right:16px;word-break:break-word}
+.mode-card .m-desc{font-size:12px;color:var(--sub);line-height:1.4;padding-right:8px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:break-word}
+.mode-card .m-arrow{position:absolute;right:12px;top:14px;color:var(--sub);font-size:16px;opacity:.55;pointer-events:none}
+.mode-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (min-width:720px){.mode-grid{grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}}
+.mode-card.c1{background:linear-gradient(145deg,rgba(47,125,93,.08),var(--card) 60%)}
+.mode-card.c2{background:linear-gradient(145deg,rgba(99,102,241,.1),var(--card) 60%)}
+.mode-card.c3{background:linear-gradient(145deg,rgba(194,65,12,.08),var(--card) 60%)}
+.mode-card.c4{background:linear-gradient(145deg,rgba(14,165,233,.1),var(--card) 60%)}
+@media (prefers-color-scheme:dark){
+  .mode-card:hover{box-shadow:0 8px 24px rgba(0,0,0,.35)}
+  .mode-card.c1{background:linear-gradient(145deg,rgba(79,178,134,.14),var(--card) 60%)}
+  .mode-card.c2{background:linear-gradient(145deg,rgba(99,102,241,.16),var(--card) 60%)}
+  .mode-card.c3{background:linear-gradient(145deg,rgba(249,115,22,.12),var(--card) 60%)}
+  .mode-card.c4{background:linear-gradient(145deg,rgba(14,165,233,.14),var(--card) 60%)}
+}
+.mode-back{width:auto;margin-bottom:10px}
+.mode-sub-title{display:flex;align-items:center;gap:8px;margin:0 0 8px}
+.me-profile{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:8px}
+.me-avatar{
+  width:64px;height:64px;border-radius:50%;border:1px solid var(--line);
+  background:var(--soft);font-size:28px;display:flex;align-items:center;justify-content:center;
+  cursor:pointer;flex:0 0 auto;padding:0;color:var(--txt);
+  transition:transform .12s,border-color .15s;
+}
+.me-avatar:hover{border-color:var(--acc);transform:scale(1.03)}
+.me-avatar:active{transform:scale(.97)}
+.check-list{display:flex;flex-direction:column;gap:8px;margin-top:4px}
+.check-list label{display:flex;align-items:flex-start;gap:10px;font-size:14px;color:var(--txt);cursor:pointer;line-height:1.45}
+.check-list input{width:18px;height:18px;margin-top:2px;flex:0 0 auto;accent-color:var(--acc)}
+.mode-sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin:10px 0 4px}
+.mode-sum .card{padding:10px 12px}
+.mode-sum .card b{font-size:17px}
+.mode-tag{display:inline-block;font-size:11px;padding:2px 8px;border-radius:99px;background:rgba(99,102,241,.12);color:#6366f1;margin-left:6px;vertical-align:middle}
+@media (prefers-color-scheme:dark){.mode-tag{background:rgba(99,102,241,.22);color:#a5b4fc}}
+
+/* ===== Gear list polish ===== */
+.gear-hero{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:12px}
+@media (min-width:560px){.gear-hero{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.gear-hero .card{padding:12px 14px;border-radius:14px}
+.gear-hero .card b{font-size:20px;letter-spacing:-.02em}
+.gear-hero .card.hl{background:linear-gradient(160deg,rgba(47,125,93,.1),var(--card) 70%)}
+@media (prefers-color-scheme:dark){.gear-hero .card.hl{background:linear-gradient(160deg,rgba(79,178,134,.14),var(--card) 70%)}}
+.cards.sec{margin-top:2px}
+.list-toolbar{display:flex;flex-wrap:wrap;gap:6px;align-items:end}
+.list-toolbar .grow{flex:1 1 160px}
+.list-actions{display:flex;flex-wrap:wrap;gap:6px}
+
+.more-toggle{margin-top:8px}
+.more-toggle summary{cursor:pointer;color:var(--acc);font-size:13px;user-select:none;list-style:none}
+.more-toggle summary::-webkit-details-marker{display:none}
+.more-toggle[open] summary{margin-bottom:8px}
+.section-fold{margin-bottom:12px;border:1px solid var(--line);border-radius:var(--radius);background:var(--card);overflow:hidden;box-shadow:var(--shadow)}
+.section-fold>summary{
+  cursor:pointer;padding:12px 14px;font-size:15px;font-weight:600;list-style:none;
+  display:flex;align-items:center;justify-content:space-between;gap:8px;user-select:none;
+}
+.section-fold>summary::-webkit-details-marker{display:none}
+.section-fold>summary::after{content:'›';color:var(--sub);font-size:18px;transition:transform .15s}
+.section-fold[open]>summary::after{transform:rotate(90deg)}
+.section-fold .fold-body{padding:0 12px 12px}
+.notice.compact{padding:8px 12px;font-size:12px;margin:8px 0 12px}
+.notice.compact .dismiss{margin-left:auto;border:none;background:transparent;color:inherit;cursor:pointer;font-size:16px;padding:0 4px;width:auto}
+#table{font-size:13px}
+#table th{position:sticky;top:0;background:var(--card);z-index:1}
+#table td,#table th{padding:8px 7px}
+#table tbody tr:hover{background:rgba(47,125,93,.04)}
+@media (prefers-color-scheme:dark){#table tbody tr:hover{background:rgba(79,178,134,.06)}}
+
+/* ===== Responsive layout ===== */
+/* Phone-first tweaks */
+.cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+#rankCards{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.row>div{min-width:0}
+.list-toolbar .grow{min-width:0;width:100%}
+.list-actions{width:100%}
+.list-actions button{flex:1 1 auto}
+.fold-body .row{gap:8px}
+.scroll{-webkit-overflow-scrolling:touch}
+body{padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}
+
+/* ≤380px：极窄屏 */
+@media (max-width:380px){
+  .wrap{padding:10px 10px 8px}
+  .panel,.section-fold{border-radius:12px}
+  .card b,.gear-hero .card b{font-size:17px}
+  .bottom-nav button{font-size:9px}
+  .bottom-nav button .ico{width:30px;height:30px;font-size:16px}
+  #table{font-size:12px}
+  #table td,#table th{padding:6px 5px}
+}
+
+/* ≥560px：大屏手机 / 小平板 */
+@media (min-width:560px){
+  .cards{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+  #rankCards{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .list-toolbar{flex-wrap:nowrap;align-items:end}
+  .list-toolbar .grow{flex:1 1 auto;width:auto}
+  .list-actions{width:auto;flex:0 0 auto}
+  .list-actions button{flex:0 0 auto}
+  .row>div{flex:1 1 140px}
+}
+
+/* ≥720px：平板 */
+@media (min-width:720px){
+  .wrap{padding:16px 20px 12px}
+  .mode-grid{grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}
+  .quick-form .core{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+  .quick-form .core .name{grid-column:1/-1}
+  .section-fold>summary{padding:14px 16px;font-size:15px}
+  .section-fold .fold-body{padding:0 16px 16px}
+  #table{font-size:14px}
+}
+
+/* ≥960px：桌面 */
+@media (min-width:960px){
+  .wrap{max-width:1080px;padding:20px 24px 16px}
+  .gear-hero{gap:12px;margin-bottom:14px}
+  .gear-hero .card{padding:14px 16px}
+  .gear-hero .card b{font-size:22px}
+  .cards{gap:12px}
+  .quick-form .core{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .quick-form .core .name{grid-column:span 2}
+  .quick-form .core .submit-row{grid-column:span 2}
+  .mode-card{padding:18px 16px}
+  .bottom-nav{
+    left:50%;right:auto;transform:translateX(-50%);
+    width:min(560px,calc(100% - 32px));
+    bottom:calc(12px + var(--safe-b));
+    height:var(--nav-h);
+    padding:4px;
+    border:1px solid var(--glass-border);
+    border-radius:999px;
+  }
+  body{padding-bottom:calc(var(--nav-h) + var(--safe-b) + 28px)}
+}
+
+/* 横屏手机：压缩底栏与留白 */
+@media (max-height:430px) and (orientation:landscape){
+  :root{--nav-h:52px}
+  .bottom-nav button .ico{width:28px;height:28px;font-size:15px}
+  .wrap{padding-top:8px}
+  .section-fold>summary{padding:10px 12px}
+}
+
+@media print{
+  .panel.noprint,form,button,input,select,textarea,.noprint,.bottom-nav{display:none!important}
+  body{background:#fff;padding-bottom:0}
+  .notice{background:#fff;border-color:#ddd;color:#333}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+ <!-- ==================== 装备清单（列表） ==================== -->
+ <div id="view-gear">
+
+   <div class="notice compact noprint" id="noticeBar">
+     <span>⚠️</span>
+     <div data-i18n-html="noticeHtml" style="flex:1"></div>
+     <button type="button" class="dismiss" id="noticeDismiss" aria-label="close">×</button>
+   </div>
+
+   <div class="gear-hero" id="cardsHero"></div>
+   <div class="cards sec" id="cards"></div>
+
+   <details class="section-fold noprint" open>
+     <summary data-i18n="foldList">清单 · 目标重量 / 备注</summary>
+     <div class="fold-body">
+       <div class="list-toolbar">
+         <div class="grow"><label data-i18n="curList">当前清单</label><select id="listSel"></select></div>
+         <div class="list-actions">
+           <button class="ghost sm" id="listNew" data-i18n="new">新建</button>
+           <button class="ghost sm" id="listRename" data-i18n="rename">重命名</button>
+           <button class="ghost sm" id="listCopy" data-i18n="copy">复制</button>
+           <button class="ghost sm" id="listDel" data-i18n="del">删除</button>
+         </div>
+       </div>
+       <div class="row" style="margin-top:8px">
+         <div><label data-i18n="targetLabel">目标基础重量 (g)</label><input id="target" type="number" min="0" step="50" data-i18n-ph="targetPh" placeholder="如 6000"></div>
+         <div><label data-i18n="unitLabel">重量单位</label><select id="unit"><option value="g">g / kg</option><option value="oz">oz / lb</option></select></div>
+         <div><label data-i18n="curLabel">货币</label><select id="cur"><option>¥</option><option>$</option><option>€</option><option>£</option></select></div>
+       </div>
+       <div style="margin-top:8px"><label data-i18n="noteLabel">清单备注</label><textarea id="note" data-i18n-ph="notePh" placeholder="如：秋季 两日重装"></textarea></div>
+       <div id="targetBox" style="margin-top:10px"></div>
+     </div>
+   </details>
+
+   <details class="section-fold noprint" open>
+     <summary id="formTitle">添加装备</summary>
+     <div class="fold-body">
+       <form id="form" class="quick-form">
+         <div class="core">
+           <div class="name"><label data-i18n="fName">装备名称 *</label><input id="f-name" required data-i18n-ph="fNamePh" placeholder="如：帐篷"></div>
+           <div><label data-i18n="fWeight">单件重量 (g)</label><input id="f-weight" type="number" min="0" step="1" value="0"></div>
+           <div><label data-i18n="fQty">数量</label><input id="f-qty" type="number" min="1" step="1" value="1"></div>
+           <div><label data-i18n="fCat">分类</label><select id="f-cat"></select></div>
+           <div><label data-i18n="fFlag">属性</label><select id="f-flag">
+             <option value="pack" data-i18n="flagPackLong">背负</option>
+             <option value="worn" data-i18n="flagWorn">穿着 / 手持</option>
+             <option value="consumable" data-i18n="flagConsLong">消耗品</option>
+           </select></div>
+           <div class="submit-row"><button type="submit" id="submit">添加</button></div>
+         </div>
+         <details class="more-toggle" id="formMore">
+           <summary data-i18n="formMore">更多选项（品牌 / 价格 / 链接…）</summary>
+           <div class="grid">
+             <div><label data-i18n="fBrand">品牌 / 型号</label><input id="f-brand" data-i18n-ph="optPh" placeholder="选填"></div>
+             <div><label data-i18n="fPrice">单价</label><input id="f-price" type="number" min="0" step="1" value="0"></div>
+             <div><label data-i18n="fStatus">状态</label><select id="f-status"><option value="owned" data-i18n="owned">已有</option><option value="todo" data-i18n="todo">待购</option></select></div>
+             <div style="grid-column:span 2"><label data-i18n="fLink">购买 / 评测链接</label><input id="f-link" placeholder="https://…"></div>
+             <div style="grid-column:span 2"><label data-i18n="fNote">备注</label><input id="f-note" data-i18n-ph="optPh" placeholder="选填"></div>
+             <div><button type="button" class="ghost" id="cancel" data-i18n="cancelEdit">取消编辑</button></div>
+           </div>
+         </details>
+       </form>
+       <div class="mini" style="margin-top:8px" data-i18n-html="formHint"></div>
+     </div>
+   </details>
+
+   <details class="section-fold" open>
+     <summary data-i18n="foldGearList">装备列表 · 搜索 / 打包</summary>
+     <div class="fold-body">
+       <div class="row noprint" style="margin-bottom:10px">
+         <div style="flex:2 1 180px"><input id="q" data-i18n-ph="searchPh" placeholder="🔍 搜索名称 / 品牌 / 备注"></div>
+         <div><select id="fCat"></select></div>
+         <div><select id="fFlag">
+           <option value="" data-i18n="allFlags">全部属性</option>
+           <option value="pack" data-i18n="flagPack">背负</option>
+           <option value="worn" data-i18n="flagWorn">穿着</option>
+           <option value="consumable" data-i18n="flagCons">消耗品</option>
+           <option value="todo" data-i18n="onlyTodo">仅待购</option>
+         </select></div>
+         <div><select id="sort">
+           <option value="cat" data-i18n="sortCat">按分类</option>
+           <option value="weight" data-i18n="sortWeight">按总重量 ↓</option>
+           <option value="price" data-i18n="sortPrice">按总花费 ↓</option>
+           <option value="name" data-i18n="sortName">按名称</option>
+         </select></div>
+       </div>
+       <div class="row noprint" style="margin-bottom:8px;align-items:center">
+         <div style="flex:0 0 auto"><button class="ghost sm" id="packMode">📦 打包模式</button></div>
+         <div style="flex:0 0 auto"><button class="ghost sm" id="packReset" data-i18n="packReset">重置勾选</button></div>
+         <div style="flex:2 1 200px" id="packBar"></div>
+       </div>
+       <div class="scroll" style="max-height:min(70vh,560px);overflow:auto;border:1px solid var(--line);border-radius:10px"><table id="table"></table></div>
+     </div>
+   </details>
+
+   <details class="section-fold">
+     <summary data-i18n="foldAnalytics">分析 · 饼图 / 分类 / 减重</summary>
+     <div class="fold-body">
+       <div style="margin-bottom:12px">
+         <h2 data-i18n="chartTitle">分类占比饼图</h2>
+         <div class="row noprint" style="margin-bottom:6px">
+           <div style="flex:0 1 150px"><label data-i18n="chartMetric">统计指标</label><select id="chartMetric">
+             <option value="weight" data-i18n="byWeight">按重量</option><option value="price" data-i18n="byPrice">按花费</option></select></div>
+           <div style="flex:0 1 210px"><label data-i18n="chartScope">统计范围</label><select id="chartScope">
+             <option value="all" data-i18n="scopeAllLong">全部装备（全身总重）</option>
+             <option value="backpack" data-i18n="scopeBackpackLong">背包内（基础+消耗品）</option>
+             <option value="pack" data-i18n="scopePackLong">仅背负（基础重量）</option>
+             <option value="worn" data-i18n="scopeWornLong">仅穿着 / 手持</option>
+           </select></div>
+           <div style="flex:0 0 auto"><button class="ghost sm" id="chartPng" data-i18n="chartPng">下载 PNG 图片</button></div>
+         </div>
+         <div id="pie"></div>
+         <div class="mini noprint" style="text-align:center" data-i18n="chartHint">鼠标悬停在扇形上可查看分类明细；图表随数据实时更新。</div>
+       </div>
+       <div style="margin-bottom:12px"><h2 data-i18n="catsTitle">分类汇总</h2><div class="scroll"><table id="cats"></table></div></div>
+       <div><h2 data-i18n="top5Title">最重的 5 件（减重优先看这里）</h2><div id="top5"></div></div>
+     </div>
+   </details>
+
+   <details class="section-fold noprint">
+     <summary data-i18n="foldBackup">备份 · 导入导出 / 分享</summary>
+     <div class="fold-body">
+       <div class="row">
+         <div style="flex:0 0 auto"><button class="ghost sm" id="exp" data-i18n="exp">导出 JSON 备份</button></div>
+         <div style="flex:0 0 auto"><button class="ghost sm" id="imp" data-i18n="imp">导入 JSON</button></div>
+         <div style="flex:0 0 auto"><button class="ghost sm" id="csv" data-i18n="csv">导出 CSV</button></div>
+         <div style="flex:0 0 auto"><button class="ghost sm" id="md" data-i18n="md">导出 Markdown</button></div>
+         <div style="flex:0 0 auto"><button class="ghost sm" id="share" data-i18n="share">生成分享链接</button></div>
+         <div style="flex:0 0 auto"><button class="ghost sm" id="repo" data-i18n="repo">从仓库 data.json 载入</button></div>
+         <div style="flex:0 0 auto"><button class="ghost sm" id="print" data-i18n="print">打印 / 存 PDF</button></div>
+         <div style="flex:0 0 auto"><button class="ghost sm" id="clear" data-i18n="clear">清空本清单</button></div>
+         <input type="file" id="file" accept=".json" hidden>
+       </div>
+       <div class="mini" style="margin-top:8px" data-i18n-html="dataHint"></div>
+       <div id="shareBox" class="mini" style="margin-top:6px;word-break:break-all"></div>
+     </div>
+   </details>
+ </div>
+
+ <!-- ==================== 数据 ==================== -->
+ <div id="view-data" class="hidden">
+   <div id="dataHome">
+     <div class="panel">
+       <div class="mini" style="margin-bottom:10px" data-i18n="dataPageHint">1 公里 = 1 积分 · 段位只升不降 · 数据暂存本机</div>
+       <div class="cards" id="rankCards" style="margin-bottom:12px"></div>
+       <div class="mode-grid">
+         <button type="button" class="mode-card c1" data-data="log">
+           <span class="m-name" data-i18n="dataMileage">记录里程</span>
+           <span class="m-desc" data-i18n="dataMileageDesc">填写今日公里并结算积分</span>
+           <span class="m-arrow">›</span>
+         </button>
+         <button type="button" class="mode-card c2" data-data="ranks">
+           <span class="m-name" data-i18n="dataTableTitle">段位等级表</span>
+           <span class="m-desc" data-i18n="dataRanksDesc">查看各段位积分门槛</span>
+           <span class="m-arrow">›</span>
+         </button>
+         <button type="button" class="mode-card c4" data-data="history">
+           <span class="m-name" data-i18n="dataLogHistory">最近记录</span>
+           <span class="m-desc" data-i18n="dataHistoryDesc">查看近期打卡明细</span>
+           <span class="m-arrow">›</span>
+         </button>
+       </div>
+     </div>
+   </div>
+   <div id="dataSub-log" class="hidden">
+     <div class="panel noprint">
+       <button type="button" class="ghost sm mode-back" data-data-back>← <span data-i18n="dataBack">返回数据</span></button>
+       <div class="mode-sub-title"><h2 style="margin:0" id="mileFormTitle" data-i18n="dataLogTitle">记录今日里程</h2></div>
+       <form id="mileForm" onsubmit="return false">
+         <div><label data-i18n="dataDateLabel">日期</label><input id="mileDate" type="date"></div>
+         <div><label data-i18n="dataKmLabel">里程 (km)</label><input id="mileKm" type="number" min="0" step="0.1" value="" data-i18n-ph="dataKmPh" placeholder="例如 8.5"></div>
+         <div class="mile-actions">
+           <button type="button" id="mileSubmit" data-i18n="dataLogBtn">结算积分</button>
+           <button type="button" class="ghost" id="mileCancel" data-i18n="dataLogCancel">取消编辑</button>
+         </div>
+       </form>
+       <div class="mini" style="margin-top:8px" data-i18n-html="dataRuleHint"></div>
+       <div id="mileResult" class="mini" style="margin-top:8px"></div>
+     </div>
+   </div>
+   <div id="dataSub-ranks" class="hidden">
+     <div class="panel">
+       <button type="button" class="ghost sm mode-back" data-data-back>← <span data-i18n="dataBack">返回数据</span></button>
+       <div class="mode-sub-title"><h2 style="margin:0" data-i18n="dataTableTitle">段位等级表</h2></div>
+       <div class="scroll"><table id="rankTable"></table></div>
+     </div>
+   </div>
+   <div id="dataSub-history" class="hidden">
+     <div class="panel">
+       <button type="button" class="ghost sm mode-back" data-data-back>← <span data-i18n="dataBack">返回数据</span></button>
+       <div class="mode-sub-title"><h2 style="margin:0" data-i18n="dataLogHistory">最近记录</h2></div>
+       <div id="mileHistory" class="mini"></div>
+     </div>
+   </div>
+ </div>
+
+ <!-- ==================== 总览（仅排行榜） ==================== -->
+ <div id="view-overview" class="hidden">
+   <div class="panel lb-wrap">
+     <h2 data-i18n="overviewBoardTitle" style="margin-bottom:4px">排行榜</h2>
+     <div class="mini" style="margin-bottom:12px" data-i18n="overviewHint">本机预览 · 全员榜需登录服务器后同步</div>
+     <div id="overviewBoard"></div>
+   </div>
+ </div>
+
+ <!-- ==================== 模式 ==================== -->
+ <div id="view-mode" class="hidden">
+   <!-- 模式首页：四个入口 -->
+   <div id="modeHome">
+     <div class="panel">
+       <div class="mini" style="margin-bottom:12px" data-i18n="modeHint">选择一个模式进入（内容稍后补充）</div>
+       <div class="mode-grid">
+         <button type="button" class="mode-card c1" data-mode="mugo">
+           <span class="m-name" data-i18n="modeMugo">慕哥模式</span>
+           <span class="m-desc" data-i18n="modeMugoDesc">即将开放</span>
+           <span class="m-arrow">›</span>
+         </button>
+         <button type="button" class="mode-card c2" data-mode="caesar">
+           <span class="m-name" data-i18n="modeCaesar">凯撒模式</span>
+           <span class="m-desc" data-i18n="modeCaesarDesc">即将开放</span>
+           <span class="m-arrow">›</span>
+         </button>
+         <button type="button" class="mode-card c3" data-mode="dage">
+           <span class="m-name" data-i18n="modeDage">大哥模式</span>
+           <span class="m-desc" data-i18n="modeDageDesc">即将开放</span>
+           <span class="m-arrow">›</span>
+         </button>
+         <button type="button" class="mode-card c4" data-mode="shdage">
+           <span class="m-name" data-i18n="modeShdage">上海大哥模式</span>
+           <span class="m-desc" data-i18n="modeShdageDesc">即将开放</span>
+           <span class="m-arrow">›</span>
+         </button>
+         <button type="button" class="mode-card c1" data-mode="yyjie">
+           <span class="m-name" data-i18n="modeYyjie">YY姐模式</span>
+           <span class="m-desc" data-i18n="modeYyjieDesc">即将开放</span>
+           <span class="m-arrow">›</span>
+         </button>
+         <button type="button" class="mode-card c2" data-mode="otaru">
+           <span class="m-name" data-i18n="modeOtaru">小樽模式</span>
+           <span class="m-desc" data-i18n="modeOtaruDesc">即将开放</span>
+           <span class="m-arrow">›</span>
+         </button>
+         <button type="button" class="mode-card c4" data-mode="wake">
+           <span class="m-name" data-i18n="modeWake">醒醒模式</span>
+           <span class="m-desc" data-i18n="modeWakeDesc">即将开放</span>
+           <span class="m-arrow">›</span>
+         </button>
+         <button type="button" class="mode-card c1" data-mode="crayon">
+           <span class="m-name" data-i18n="modeCrayon">蜡笔模式</span>
+           <span class="m-desc" data-i18n="modeCrayonDesc">即将开放</span>
+           <span class="m-arrow">›</span>
+         </button>
+         <button type="button" class="mode-card c3" data-mode="never">
+           <span class="m-name" data-i18n="modeNever">再也不来了模式</span>
+           <span class="m-desc" data-i18n="modeNeverDesc">即将开放</span>
+           <span class="m-arrow">›</span>
+         </button>
+       </div>
+     </div>
+   </div>
+   <!-- 各模式子页（先留白） -->
+   <div id="modeSub-mugo" class="hidden">
+     <div class="panel">
+       <button type="button" class="ghost sm mode-back" data-mode-back>← <span data-i18n="modeBack">返回模式</span></button>
+       <div class="mode-sub-title"><h2 style="margin:0" data-i18n="modeMugo">慕哥模式</h2></div>
+       <div class="empty" data-i18n-html="modeSubEmpty"></div>
+     </div>
+   </div>
+   <div id="modeSub-caesar" class="hidden">
+     <div class="panel">
+       <button type="button" class="ghost sm mode-back" data-mode-back>← <span data-i18n="modeBack">返回模式</span></button>
+       <div class="mode-sub-title"><h2 style="margin:0" data-i18n="modeCaesar">凯撒模式</h2></div>
+       <div class="empty" data-i18n-html="modeSubEmpty"></div>
+     </div>
+   </div>
+   <div id="modeSub-dage" class="hidden">
+     <div class="panel">
+       <button type="button" class="ghost sm mode-back" data-mode-back>← <span data-i18n="modeBack">返回模式</span></button>
+       <div class="mode-sub-title"><h2 style="margin:0" data-i18n="modeDage">大哥模式</h2></div>
+       <div class="empty" data-i18n-html="modeSubEmpty"></div>
+     </div>
+   </div>
+   <div id="modeSub-shdage" class="hidden">
+     <div class="panel">
+       <button type="button" class="ghost sm mode-back" data-mode-back>← <span data-i18n="modeBack">返回模式</span></button>
+       <div class="mode-sub-title"><h2 style="margin:0" data-i18n="modeShdage">上海大哥模式</h2></div>
+       <div class="empty" data-i18n-html="modeSubEmpty"></div>
+     </div>
+   </div>
+   <div id="modeSub-yyjie" class="hidden">
+     <div class="panel">
+       <button type="button" class="ghost sm mode-back" data-mode-back>← <span data-i18n="modeBack">返回模式</span></button>
+       <div class="mode-sub-title"><h2 style="margin:0" data-i18n="modeYyjie">YY姐模式</h2></div>
+       <div class="empty" data-i18n-html="modeSubEmpty"></div>
+     </div>
+   </div>
+   <div id="modeSub-otaru" class="hidden">
+     <div class="panel">
+       <button type="button" class="ghost sm mode-back" data-mode-back>← <span data-i18n="modeBack">返回模式</span></button>
+       <div class="mode-sub-title"><h2 style="margin:0" data-i18n="modeOtaru">小樽模式</h2></div>
+       <div class="empty" data-i18n-html="modeSubEmpty"></div>
+     </div>
+   </div>
+   <div id="modeSub-wake" class="hidden">
+     <div class="panel">
+       <button type="button" class="ghost sm mode-back" data-mode-back>← <span data-i18n="modeBack">返回模式</span></button>
+       <div class="mode-sub-title"><h2 style="margin:0" data-i18n="modeWake">醒醒模式</h2></div>
+       <div class="empty" data-i18n-html="modeSubEmpty"></div>
+     </div>
+   </div>
+   <div id="modeSub-crayon" class="hidden">
+     <div class="panel">
+       <button type="button" class="ghost sm mode-back" data-mode-back>← <span data-i18n="modeBack">返回模式</span></button>
+       <div class="mode-sub-title"><h2 style="margin:0" data-i18n="modeCrayon">蜡笔模式</h2></div>
+       <div class="empty" data-i18n-html="modeSubEmpty"></div>
+     </div>
+   </div>
+   <div id="modeSub-never" class="hidden">
+     <div class="panel">
+       <button type="button" class="ghost sm mode-back" data-mode-back>← <span data-i18n="modeBack">返回模式</span></button>
+       <div class="mode-sub-title"><h2 style="margin:0" data-i18n="modeNever">再也不来了模式</h2></div>
+       <div class="empty" data-i18n-html="modeSubEmpty"></div>
+     </div>
+   </div>
+ </div>
+
+ <!-- ==================== 我 ==================== -->
+ <div id="view-me" class="hidden">
+   <div id="meHome">
+     <div class="panel">
+       <div class="me-profile">
+         <button type="button" class="me-avatar" id="meAvatar" title="avatar">🥾</button>
+         <div style="flex:1;min-width:140px">
+           <label data-i18n="meNickLabel">昵称</label>
+           <input id="meNick" data-i18n-ph="meNickPh" placeholder="怎么称呼你" maxlength="20">
+         </div>
+       </div>
+       <div class="mini" style="margin-top:8px" data-i18n="meProfileHint">头像与昵称仅保存在本机；登录上线后可同步到账号。</div>
+     </div>
+     <div class="panel">
+       <h2 data-i18n="meSettings">设置</h2>
+       <div class="mode-grid">
+         <button type="button" class="mode-card c1" data-me="account">
+           <span class="m-name" data-i18n="meAccountLabel">账号</span>
+           <span class="m-desc" id="meAccountDesc" data-i18n="meAccountDesc">未登录</span>
+           <span class="m-arrow">›</span>
+         </button>
+         <button type="button" class="mode-card c2" data-me="lang">
+           <span class="m-name" data-i18n="meLangLabel">语言</span>
+           <span class="m-desc" id="meLangDesc">简体中文</span>
+           <span class="m-arrow">›</span>
+         </button>
+       </div>
+     </div>
+   </div>
+   <div id="meSub-account" class="hidden">
+     <div class="panel">
+       <button type="button" class="ghost sm mode-back" data-me-back>← <span data-i18n="meBack">返回我的</span></button>
+       <div class="mode-sub-title"><h2 style="margin:0" data-i18n="meAccountTitle">账号</h2></div>
+       <div style="margin-top:10px">
+         <label data-i18n="meUserLabel">账号</label>
+         <input id="meUser" data-i18n-ph="meUserPh" placeholder="手机号 / 邮箱 / 用户名" autocomplete="username">
+       </div>
+       <div style="margin-top:10px">
+         <label data-i18n="mePassLabel">密码</label>
+         <input id="mePass" type="password" data-i18n-ph="mePassPh" placeholder="请输入密码" autocomplete="current-password">
+       </div>
+       <div class="row" style="margin-top:12px">
+         <div><button type="button" id="meAccountSave" data-i18n="meAccountSave">保存到本机</button></div>
+         <div><button type="button" class="ghost" id="meAccountClear" data-i18n="meAccountClear">清除</button></div>
+       </div>
+       <div class="mini" style="margin-top:10px" data-i18n="meAccountHint">当前无服务器：账号信息只保存在本机，不能联网登录。接上服务器后可改为正式登录。</div>
+     </div>
+   </div>
+   <div id="meSub-lang" class="hidden">
+     <div class="panel">
+       <button type="button" class="ghost sm mode-back" data-me-back>← <span data-i18n="meBack">返回我的</span></button>
+       <div class="mode-sub-title"><h2 style="margin:0" data-i18n="meLangTitle">语言</h2></div>
+       <div class="mode-grid" style="margin-top:8px">
+         <button type="button" class="mode-card c1" id="langZh" data-lang="zh">
+           <span class="m-name">简体中文</span>
+           <span class="m-desc">Simplified Chinese</span>
+           <span class="m-arrow">›</span>
+         </button>
+         <button type="button" class="mode-card c2" id="langEn" data-lang="en">
+           <span class="m-name">English</span>
+           <span class="m-desc">English</span>
+           <span class="m-arrow">›</span>
+         </button>
+       </div>
+     </div>
+   </div>
+ </div>
+
+</div>
+
+<nav class="bottom-nav noprint" id="bottomNav" aria-label="Main">
+  <button type="button" data-tab="gear" id="navGear" class="on">
+    <span class="ico">📋</span>
+    <span data-i18n="navList">列表</span>
+  </button>
+  <button type="button" data-tab="data" id="navData">
+    <span class="ico">📊</span>
+    <span data-i18n="navData">数据</span>
+  </button>
+  <button type="button" data-tab="overview" id="navOverview">
+    <span class="ico">🏆</span>
+    <span data-i18n="navOverview">总览</span>
+  </button>
+  <button type="button" data-tab="mode" id="navMode">
+    <span class="ico">⚙️</span>
+    <span data-i18n="navMode">模式</span>
+  </button>
+  <button type="button" data-tab="me" id="navMe">
+    <span class="ico">👤</span>
+    <span data-i18n="navMe">我</span>
+  </button>
+</nav>
+
+<script>
+/* ============ 多语言 ============ */
+const I18N={
+zh:{
+appTitle:'🥾 徒步手册', subtitle:'自动保存到本机浏览器 · ',
+navList:'列表', navData:'数据', navOverview:'总览', navMode:'模式', navMe:'我',
+overviewHint:'本机预览 · 全员榜需登录服务器后同步',
+overviewBoardTitle:'排行榜',
+overviewBoardHint:'当前为本机预览。接入服务器并登录后，将显示全员积分排行与你的名次。',
+overviewLocalOnly:'仅自己（本机）', overviewNoRecent:'暂无打卡记录，去「数据」里记录里程吧。',
+overviewNeedPts:'距下一段位还差 ', overviewTopTier:'已达展示段位顶端',
+overviewYou:'你', overviewPts:'积分', overviewKm:'里程', overviewStreak:'连续',
+noticeHtml:'<b>请勿填写敏感信息。</b>本页数据仅保存在你自己的浏览器中；但一旦「导出 JSON 并提交到公开仓库」或「生成分享链接」，内容就可能被任何人看到。请不要填写真实姓名、手机号、身份证/证件号、家庭住址、账号密码、订单号、银行卡信息，以及精确行程日期与定位等隐私内容。装备名称、重量、价格等非隐私信息可放心记录。',
+curList:'当前清单', new:'新建', rename:'重命名', copy:'复制', del:'删除', edit:'编辑',
+targetLabel:'目标基础重量 (g)', targetPh:'如 6000', unitLabel:'重量单位', curLabel:'货币',
+noteLabel:'清单备注（线路、季节、天气…请勿写精确日期与定位）', notePh:'如：秋季 两日重装，夜间约 5℃，需带 2L 水',
+formTitleAdd:'添加装备', formTitleEdit:'编辑：',
+fName:'装备名称 *', fNamePh:'如：帐篷', fCat:'分类', fBrand:'品牌 / 型号', optPh:'选填',
+fWeight:'单件重量 (g)', fQty:'数量', fPrice:'单价', fFlag:'属性', fStatus:'状态',
+flagPackLong:'背负', flagWorn:'穿着 / 手持', flagConsLong:'消耗品',
+flagPack:'背负', flagCons:'消耗品', owned:'已有', todo:'待购',
+foldList:'清单 · 目标重量 / 备注', foldGearList:'装备列表 · 搜索 / 打包',
+fLink:'购买 / 评测链接', fNote:'备注', add:'添加', saveEdit:'保存修改', cancelEdit:'取消编辑',
+formHint:'只需填名称和重量即可添加；品牌、价格等在「更多选项」。基础重量 = 背包内非消耗品。',
+formMore:'更多选项（品牌 / 价格 / 链接…）',
+foldAnalytics:'分析 · 饼图 / 分类 / 减重',
+foldBackup:'备份 · 导入导出 / 分享',
+searchPh:'🔍 搜索名称 / 品牌 / 备注', allCats:'全部分类', allFlags:'全部属性', onlyTodo:'仅待购',
+sortCat:'按分类', sortWeight:'按总重量 ↓', sortPrice:'按总花费 ↓', sortName:'按名称',
+packMode:'📦 打包模式', packExit:'📋 退出打包', packReset:'重置勾选',
+thName:'名称', thCat:'分类', thBrand:'品牌/型号', thUnitW:'单重', thQty:'数量', thTotalW:'总重',
+thUnitP:'单价', thTotalP:'总价', thFlag:'属性', thStatus:'状态', thOp:'操作',
+noMatch:'没有匹配的装备', filterTotal:'当前筛选合计',
+chartTitle:'分类占比饼图', chartMetric:'统计指标', byWeight:'按重量', byPrice:'按花费', chartScope:'统计范围',
+scopeAllLong:'全部装备（全身总重）', scopeBackpackLong:'背包内（基础+消耗品）', scopePackLong:'仅背负（基础重量）', scopeWornLong:'仅穿着 / 手持',
+chartPng:'下载 PNG 图片', chartHint:'鼠标悬停在扇形上可查看分类明细；图表随数据实时更新。',
+catsTitle:'分类汇总', thCount:'件数', thWeight:'重量', thPctW:'占总重', thBarW:'重量占比', thCost:'花费', thPctP:'占花费',
+top5Title:'最重的 5 件（减重优先看这里）', noData:'暂无数据',
+dataTitle:'数据保存与迁移', exp:'导出 JSON 备份', imp:'导入 JSON', csv:'导出 CSV', md:'导出 Markdown',
+share:'生成分享链接', repo:'从仓库 data.json 载入', print:'打印 / 存 PDF', clear:'清空本清单',
+dataHint:'数据默认自动存在<b>当前浏览器</b>里（换设备/清缓存会丢）。长期保存请用「导出 JSON」备份，或把 JSON 提交到仓库的 <code>data.json</code> 实现云端同步。<br>⚠️ 公开仓库的 <code>data.json</code> 与分享链接<b>任何人可见</b>，提交或分享前请确认不含敏感信息。',
+footer:'数据仅保存在本机浏览器 · 请勿上传敏感信息',
+cBase:'基础重量 Base', cCons:'消耗品', cPack:'背包总重', cWorn:'穿着 / 手持', cAll:'全身总重', cBig3:'三大件',
+cCost:'总花费', cTodo:'待购预算', cCount:'件数', pcs:' 件',
+tTarget:'目标基础重量', tNow:'当前', tOver:'超出 ', tLeft:'还可加 ',
+pPacked:'已打包', pItems:'项', pWeight:'已勾选重量', pDone:' ✅ 全部就绪',
+chWeight:'分类重量占比 · ', chPrice:'分类花费占比',
+scAll:'全身总重', scBackpack:'背包总重', scPack:'基础重量', scWorn:'穿着/手持',
+chTotalW:'合计重量', chTotalP:'合计花费',
+saved:'已保存 ', saveFail:'⚠ 保存失败，请导出备份',
+myList:'我的装备', sampleName:'示例：两日重装', sampleNote:'夜间约 5℃，需带 2L 水',
+askNewName:'新清单名称：', defNewName:'新线路', askRename:'重命名：', copySuffix:' 副本',
+keepOne:'至少保留一个清单', askDelList:'删除清单「%s」？', askDelItem:'删除「%s」？',
+askClear:'清空当前清单全部装备？建议先导出备份', askPackReset:'取消本清单全部勾选？',
+askImport:'导入备份将覆盖全部现有清单，继续？', badFile:'文件格式不正确', importedList:'导入的清单',
+askRepo:'用仓库 data.json 覆盖本机数据？', noRepo:'仓库中还没有 data.json', repoFail:'读取 data.json 失败', repoList:'仓库清单',
+askShare:'分享链接包含本清单全部内容，任何拿到链接的人都能看到。确认不含敏感信息后继续？',
+shareTip:'分享链接（对方打开即可看到这份清单）：', copied:'✅ 已复制到剪贴板', sharedSuffix:'（分享）',
+pngFail:'图片导出失败，可直接截图保存',
+csvHead:'名称,分类,品牌型号,单件重量g,数量,总重量g,单价,总价,属性,状态,链接,备注',
+mdBase:'基础重量', mdPack:'背包总重', mdAll:'全身总重', mdCost:'总花费',
+dataPageTitle:'📊 数据',
+dataPageHint:'1 公里 = 1 积分 · 段位只升不降 · 数据暂存本机',
+dataLogTitle:'记录今日里程',
+dataKmLabel:'今日里程 (km)', dataKmPh:'例如 8.5',
+dataPlaceLabel:'地点（选填）', dataPlacePh:'新地点首次 +5 分',
+dataLogBtn:'结算积分',
+dataRuleHint:'1 km = 1 基础积分。有效打卡 ≥1 km：第 1 天 ×1，第 2–6 天 ×2，每满 7 天（7/14/21…）×3；不足 1 km 连续清零。段位只升不降。',
+dataTableTitle:'段位等级表',
+dataRank:'排行榜',
+dataLogHistory:'最近记录',
+dataMileage:'记录里程', dataMileageDesc:'填写今日公里 · 结算积分',
+dataRankDesc:'与其他用户对比',
+dataRanksDesc:'查看积分门槛',
+dataHistoryDesc:'查看近期打卡明细',
+dataBack:'返回数据',
+dataSoon:'🚧 排行榜需要服务器与登录后才能使用。<br>当前仅提供入口，不会上传数据。',
+dataCardRank:'当前段位', dataCardPts:'累计积分', dataCardKm:'累计里程', dataCardStreak:'连续打卡',
+dataDays:'天', dataNeedMore:'距下一级还差 ', dataMaxRank:'已达最高展示档',
+dataLoggedToday:'今日已结算过，可覆盖更新今日记录。',
+dataGain:'本次 +', dataMult:'倍数 ×', dataPlaceBonus:'新地点 +5',
+dataNoLog:'暂无记录', dataThMajor:'大段位', dataThMinor:'小等级', dataThPts:'累计积分门槛',
+dataInit:'0（初始段位）', dataUncap:'（上不封顶）',
+dataCoverConfirm:'今日已有记录，是否用新里程覆盖并重算今日积分？',
+modeTitle:'⚙️ 模式',
+modeHint:'选择一个模式进入（内容稍后补充）',
+modeBack:'返回模式',
+modeMugo:'慕哥模式', modeMugoDesc:'即将开放',
+modeCaesar:'凯撒模式', modeCaesarDesc:'即将开放',
+modeDage:'大哥模式', modeDageDesc:'即将开放',
+modeShdage:'上海大哥模式', modeShdageDesc:'即将开放',
+modeYyjie:'YY姐模式', modeYyjieDesc:'即将开放',
+modeOtaru:'小樽模式', modeOtaruDesc:'即将开放',
+modeNever:'再也不来了模式', modeNeverDesc:'即将开放',
+modeWake:'醒醒模式', modeWakeDesc:'即将开放',
+modeCrayon:'蜡笔模式', modeCrayonDesc:'即将开放',
+modeSubEmpty:'🚧 此模式内容暂未开放。<br>想好要加什么再来填即可。<br><span style="font-size:12px">点上方「返回模式」可回到选择页。</span>',
+caesarTag:'征服路线',
+caesarLead:'计划爬升与距离，评估强度，并估算为同行分担的背负重量。',
+caesarBudgetTitle:'行程预算',
+caesarDist:'计划距离 (km)', caesarElev:'累计爬升 (m)', caesarDays:'天数', caesarHours:'每日行走 (h)',
+caesarPerDayDist:'日均距离', caesarPerDayElev:'日均爬升', caesarScore:'强度指数',
+caesarEffortEasy:'强度偏低，节奏可更从容。',
+caesarEffortMid:'中等强度，注意补给与休息节奏。',
+caesarEffortHard:'高强度，建议明确撤退点与帮背分工。',
+caesarEffortExtreme:'极高强度，确认全员状态与应急方案。',
+caesarHelpTitle:'帮背预算',
+caesarHelpHint:'为同行分担的额外重量（会叠加在你自己的背包总重之上做参考）。',
+caesarHelpN:'帮背人数', caesarHelpKg:'每人约 (kg)',
+caesarHelpExtra:'帮背合计', caesarHelpWithPack:'参考全身负荷',
+caesarHelpNone:'当前未设置帮背。',
+caesarCheckTitle:'征服前检查',
+caesarNoteTitle:'凯撒笔记', caesarNotePh:'撤退点、水源、强度判断…',
+caesarCk1:'路线分段与每日目标已写清',
+caesarCk2:'爬升集中路段已标出休息点',
+caesarCk3:'撤退路线 / 应急出口已确认',
+caesarCk4:'水源与补给点已核对',
+caesarCk5:'帮背分工已与同行说好',
+caesarCk6:'头灯、导航、急救可独立使用',
+meTitle:'👤 我',
+meNickLabel:'昵称', meNickPh:'怎么称呼你',
+meProfileHint:'头像与昵称仅保存在本机；登录上线后可同步到账号。',
+meSettings:'设置', meLangLabel:'语言',
+meLangTitle:'语言', meBack:'返回我的',
+meLangZh:'简体中文', meLangEn:'English',
+meAccountLabel:'账号', meAccountTitle:'账号',
+meAccountDesc:'未登录', meAccountSaved:'已保存本机',
+meUserLabel:'账号', meUserPh:'手机号 / 邮箱 / 用户名',
+mePassLabel:'密码', mePassPh:'请输入密码',
+meAccountSave:'保存到本机', meAccountClear:'清除',
+meAccountHint:'当前无服务器：账号信息只保存在本机，不能联网登录。接上服务器后可改为正式登录。',
+dataDateLabel:'日期', dataLogCancel:'取消编辑',
+dataLogEditTitle:'编辑里程记录', dataLogBtnSave:'保存修改',
+dataEdit:'编辑', dataDelLog:'删除',
+dataDelLogConfirm:'删除 %s 的里程记录？',
+dataLogUpdated:'已更新并重算积分'
+},
+en:{
+appTitle:'🥾 Hiking Handbook', subtitle:'Autosaved in this browser · ',
+navList:'List', navData:'Data', navOverview:'Overview', navMode:'Mode', navMe:'Me',
+overviewHint:'Local preview · global board needs server login',
+overviewBoardTitle:'Leaderboard',
+overviewBoardHint:'Local preview only. After server + login, a full ranking and your place will show here.',
+overviewLocalOnly:'Only you (this device)', overviewNoRecent:'No logs yet — record distance in Data.',
+overviewNeedPts:'To next rank: ', overviewTopTier:'Top display tier',
+overviewYou:'You', overviewPts:'pts', overviewKm:'km', overviewStreak:'streak',
+noticeHtml:'<b>Do not enter sensitive information.</b> Data stays in your own browser; however, once you export JSON to a public repo or generate a share link, anyone could read it. Never enter real names, phone numbers, ID numbers, home addresses, passwords, order numbers, bank details, or exact trip dates and locations. Gear names, weights and prices are safe to record.',
+curList:'Current list', new:'New', rename:'Rename', copy:'Duplicate', del:'Delete', edit:'Edit',
+targetLabel:'Target base weight (g)', targetPh:'e.g. 6000', unitLabel:'Weight unit', curLabel:'Currency',
+noteLabel:'List notes (route, season, weather… no exact dates or locations)', notePh:'e.g. Autumn 2-day trip, ~5°C at night, carry 2L water',
+formTitleAdd:'Add gear', formTitleEdit:'Edit: ',
+fName:'Item name *', fNamePh:'e.g. Tent', fCat:'Category', fBrand:'Brand / model', optPh:'optional',
+fWeight:'Unit weight (g)', fQty:'Qty', fPrice:'Unit price', fFlag:'Type', fStatus:'Status',
+flagPackLong:'Packed', flagWorn:'Worn / carried', flagConsLong:'Consumable',
+foldList:'List · target weight / notes', foldGearList:'Gear list · search / pack',
+flagPack:'Packed', flagCons:'Consumable', owned:'Owned', todo:'To buy',
+fLink:'Buy / review link', fNote:'Notes', add:'Add', saveEdit:'Save changes', cancelEdit:'Cancel edit',
+formHint:'Name and weight are enough to add an item; brand, price and more sit under “More options”.',
+formMore:'More options (brand / price / link…)',
+foldAnalytics:'Analytics · chart / categories / top weight',
+foldBackup:'Backup · import, export, share',
+searchPh:'🔍 Search name / brand / notes', allCats:'All categories', allFlags:'All types', onlyTodo:'To buy only',
+sortCat:'By category', sortWeight:'By total weight ↓', sortPrice:'By total cost ↓', sortName:'By name',
+packMode:'📦 Pack mode', packExit:'📋 Exit pack mode', packReset:'Reset checks',
+thName:'Item', thCat:'Category', thBrand:'Brand/model', thUnitW:'Unit', thQty:'Qty', thTotalW:'Total',
+thUnitP:'Price', thTotalP:'Subtotal', thFlag:'Type', thStatus:'Status', thOp:'Actions',
+noMatch:'No matching items', filterTotal:'Filtered total',
+chartTitle:'Category breakdown', chartMetric:'Metric', byWeight:'By weight', byPrice:'By cost', chartScope:'Scope',
+scopeAllLong:'All gear (total weight)', scopeBackpackLong:'Backpack (base + consumables)', scopePackLong:'Packed only (base weight)', scopeWornLong:'Worn / carried only',
+chartPng:'Download PNG', chartHint:'Hover a slice for details; the chart updates live.',
+catsTitle:'Category summary', thCount:'Items', thWeight:'Weight', thPctW:'% of weight', thBarW:'Weight share', thCost:'Cost', thPctP:'% of cost',
+top5Title:'Heaviest 5 items (start here to cut weight)', noData:'No data',
+dataTitle:'Backup & transfer', exp:'Export JSON backup', imp:'Import JSON', csv:'Export CSV', md:'Export Markdown',
+share:'Create share link', repo:'Load data.json from repo', print:'Print / Save PDF', clear:'Clear this list',
+dataHint:'Data is autosaved in <b>this browser</b> only (lost if you switch device or clear cache). For long-term storage use “Export JSON”, or commit the JSON to <code>data.json</code> in your repo.<br>⚠️ A public repo’s <code>data.json</code> and share links are <b>visible to anyone</b> — check for sensitive info first.',
+footer:'Data stays in your browser · do not upload sensitive info',
+cBase:'Base weight', cCons:'Consumables', cPack:'Backpack total', cWorn:'Worn / carried', cAll:'Total (all)', cBig3:'Big 3',
+cCost:'Total cost', cTodo:'To-buy budget', cCount:'Items', pcs:' pcs',
+tTarget:'Target base', tNow:'now', tOver:'over by ', tLeft:'room left ',
+pPacked:'Packed', pItems:'items', pWeight:'checked weight', pDone:' ✅ All set',
+chWeight:'Weight share · ', chPrice:'Cost share by category',
+scAll:'Total', scBackpack:'Backpack', scPack:'Base', scWorn:'Worn',
+chTotalW:'Total weight', chTotalP:'Total cost',
+saved:'Saved ', saveFail:'⚠ Save failed — export a backup',
+myList:'My gear', sampleName:'Sample: 2-day overnight', sampleNote:'~5°C at night, carry 2L water',
+askNewName:'New list name:', defNewName:'New trip', askRename:'Rename:', copySuffix:' copy',
+keepOne:'Keep at least one list', askDelList:'Delete list “%s”?', askDelItem:'Delete “%s”?',
+askClear:'Clear all items in this list? Export a backup first.', askPackReset:'Uncheck all items in this list?',
+askImport:'Importing will overwrite all existing lists. Continue?', badFile:'Invalid file format', importedList:'Imported list',
+askRepo:'Overwrite local data with repo data.json?', noRepo:'No data.json in the repo yet', repoFail:'Failed to read data.json', repoList:'Repo list',
+askShare:'The share link contains this entire list and anyone with the link can read it. Continue only if it has no sensitive info.',
+shareTip:'Share link (opens this list for anyone):', copied:'✅ Copied to clipboard', sharedSuffix:' (shared)',
+pngFail:'Image export failed — you can take a screenshot instead',
+csvHead:'Name,Category,Brand,Unit weight g,Qty,Total weight g,Unit price,Subtotal,Type,Status,Link,Notes',
+mdBase:'Base weight', mdPack:'Backpack total', mdAll:'Total weight', mdCost:'Total cost',
+dataPageTitle:'📊 Data',
+dataPageHint:'1 km = 1 point · ranks only go up · stored on this device',
+dataLogTitle:'Log today’s distance',
+dataKmLabel:'Today (km)', dataKmPh:'e.g. 8.5',
+dataPlaceLabel:'Place (optional)', dataPlacePh:'First visit to a place +5',
+dataLogBtn:'Settle points',
+dataRuleHint:'1 km = 1 base point. Valid day ≥1 km: day 1 ×1, days 2–6 ×2, every 7th day (7/14/21…) ×3; under 1 km resets streak. Rank only goes up.',
+dataTableTitle:'Rank table',
+dataRank:'Leaderboard',
+dataLogHistory:'Recent logs',
+dataMileage:'Log distance', dataMileageDesc:'Log km · earn points',
+dataRankDesc:'Compare with others',
+dataRanksDesc:'Point thresholds',
+dataHistoryDesc:'Recent check-in details',
+dataBack:'Back to data',
+dataSoon:'🚧 Leaderboard needs a server and login.<br>Entry only for now; nothing is uploaded.',
+dataCardRank:'Rank', dataCardPts:'Points', dataCardKm:'Distance', dataCardStreak:'Streak',
+dataDays:' days', dataNeedMore:'To next rank: ', dataMaxRank:'Top display tier',
+dataLoggedToday:'Already settled today — you can overwrite today’s log.',
+dataGain:'This time +', dataMult:'Multiplier ×', dataPlaceBonus:'New place +5',
+dataNoLog:'No logs yet', dataThMajor:'Tier', dataThMinor:'Level', dataThPts:'Points needed',
+dataInit:'0 (start)', dataUncap:' (no cap)',
+dataCoverConfirm:'Today already has a log. Overwrite and recalculate today’s points?',
+modeTitle:'⚙️ Mode',
+modeHint:'Pick a mode to enter (content coming later)',
+modeBack:'Back to modes',
+modeMugo:'Mugo Mode', modeMugoDesc:'Coming soon',
+modeCaesar:'Caesar Mode', modeCaesarDesc:'Coming soon',
+modeDage:'Dage Mode', modeDageDesc:'Coming soon',
+modeShdage:'Shanghai Dage Mode', modeShdageDesc:'Coming soon',
+modeYyjie:'YY Jie Mode', modeYyjieDesc:'Coming soon',
+modeOtaru:'Otaru Mode', modeOtaruDesc:'Coming soon',
+modeNever:'Never Again Mode', modeNeverDesc:'Coming soon',
+modeWake:'Wake Up Mode', modeWakeDesc:'Coming soon',
+modeCrayon:'Crayon Mode', modeCrayonDesc:'Coming soon',
+modeSubEmpty:'🚧 This mode is empty for now.<br>Come back when you know what to add.<br><span style="font-size:12px">Use “Back to modes” above to return.</span>',
+meTitle:'👤 Me',
+meNickLabel:'Nickname', meNickPh:'What should we call you',
+meProfileHint:'Avatar and nickname stay on this device; can sync after login is available.',
+meSettings:'Settings', meLangLabel:'Language',
+meLangTitle:'Language', meBack:'Back to Me',
+meLangZh:'简体中文', meLangEn:'English',
+meAccountLabel:'Account', meAccountTitle:'Account',
+meAccountDesc:'Not signed in', meAccountSaved:'Saved on device',
+meUserLabel:'Account', meUserPh:'Phone / email / username',
+mePassLabel:'Password', mePassPh:'Enter password',
+meAccountSave:'Save on device', meAccountClear:'Clear',
+meAccountHint:'No server yet: account info stays on this device only. Real login can be added after you host a backend.',
+dataDateLabel:'Date', dataLogCancel:'Cancel edit',
+dataLogEditTitle:'Edit distance log', dataLogBtnSave:'Save changes',
+dataEdit:'Edit', dataDelLog:'Delete',
+dataDelLogConfirm:'Delete the log for %s?',
+dataLogUpdated:'Updated and points recalculated'
+}};
+const KEY='hike-gear-v2';
+let LANG=(()=>{try{const d=JSON.parse(localStorage.getItem(KEY));
+ if(d&&d.settings&&(d.settings.lang==='en'||d.settings.lang==='zh'))return d.settings.lang;}catch(e){}
+ return String(navigator.language||'zh').toLowerCase().indexOf('zh')===0?'zh':'en';})();
+const t=k=>(I18N[LANG]&&I18N[LANG][k])||I18N.zh[k]||k;
+const tf=(k,v)=>t(k).replace('%s',v);
+
+/* ============ 基础工具 ============ */
+const CATS=['庇护','睡眠','背负','衣物','炊具','水与食物','照明','电子','导航','安全急救','卫生','其他'];
+const CAT_EN={'庇护':'Shelter','睡眠':'Sleep','背负':'Packs','衣物':'Clothing','炊具':'Cooking','水与食物':'Water & Food','照明':'Lighting','电子':'Electronics','导航':'Navigation','安全急救':'Safety / First aid','卫生':'Hygiene','其他':'Other'};
+const catLabel=c=>LANG==='en'?(CAT_EN[c]||c):c;
+const COLORS=['#2f7d5d','#4fb286','#8fd3b0','#c2410c','#f59e0b','#d9c227','#0ea5e9','#6366f1','#a855f7','#ec4899','#78716c','#94a3b8'];
+const FLAG={pack:'flagPack',worn:'flagWorn',consumable:'flagCons'};
+const flagLabel=f=>t(FLAG[f]||'flagPack');
+const $=s=>document.querySelector(s);
+const uid=()=>Math.random().toString(36).slice(2,9);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const num=v=>{const n=parseFloat(v);return isFinite(n)&&n>0?n:0;};
+const safeLink=v=>{const s=String(v||'').trim();return /^https?:\/\//i.test(s)?s:'';};
+const tw=i=>i.weight*i.qty, tp=i=>i.price*i.qty;
+const OZ=28.3495;
+function fmtW(g){
+ if(db.settings.unit==='oz'){const o=g/OZ;return o>=16?(o/16).toFixed(2)+' lb':o.toFixed(1)+' oz';}
+ return g>=1000?(g/1000).toFixed(2)+' kg':Math.round(g)+' g';
+}
+const fmtM=n=>db.settings.currency+Number(n).toLocaleString(LANG==='en'?'en-US':'zh-CN',{maximumFractionDigits:0});
+
+/* ============ 数据结构 ============ */
+function cleanItem(o){return{
+ id:o.id||uid(), name:String(o.name||'—').slice(0,60),
+ cat:CATS.includes(o.cat)?o.cat:'其他', brand:String(o.brand||'').slice(0,60),
+ weight:num(o.weight), price:num(o.price), qty:Math.max(1,Math.round(num(o.qty)||1)),
+ flag:['pack','worn','consumable'].includes(o.flag)?o.flag:'pack',
+ status:o.status==='todo'?'todo':'owned',
+ checked:!!o.checked,
+ link:safeLink(o.link), note:String(o.note||'')};}
+function cleanList(l){return{id:l.id||uid(),name:String(l.name||'—').slice(0,40),
+ target:num(l.target),note:String(l.note||''),items:(Array.isArray(l.items)?l.items:[]).map(cleanItem)};}
+function cleanDB(d){
+ let lists=(Array.isArray(d.lists)?d.lists:[]).map(cleanList);
+ if(!lists.length)lists=[cleanList({name:t('myList'),items:[]})];
+ const s=d.settings||{};
+ let tab=s.tab==='routes'?'data':s.tab;
+ const tabOk=['gear','data','overview','mode','me'].includes(tab)?tab:'gear';
+ const avatars=['🥾','⛰️','🏕️','🧭','🌲','🦊','🐻','🌙'];
+ const nick=String(s.nick||'').slice(0,20);
+ const avatar=avatars.includes(s.avatar)?s.avatar:(avatars[0]);
+ const st=d.stats||{};
+ const stats={
+   totalPoints:Math.max(0,Number(st.totalPoints)||0),
+   totalKm:Math.max(0,Number(st.totalKm)||0),
+   streak:Math.max(0,Math.round(Number(st.streak)||0)),
+   lastDate:String(st.lastDate||'').slice(0,10),
+   places:Array.isArray(st.places)?st.places.map(p=>String(p).slice(0,40)).filter(Boolean).slice(0,200):[],
+   logs:Array.isArray(st.logs)?st.logs.slice(0,60).map(x=>({
+     date:String(x.date||'').slice(0,10),
+     km:Math.max(0,Number(x.km)||0),
+     points:Math.max(0,Number(x.points)||0),
+     mult:Math.max(1,Number(x.mult)||1),
+     placeBonus:Math.max(0,Number(x.placeBonus)||0),
+     place:String(x.place||'').slice(0,40)
+   })):[]
+ };
+ const account=String(s.account||'').slice(0,80);
+ const password=String(s.password||'').slice(0,80);
+ return{version:2,
+   settings:{unit:s.unit==='oz'?'oz':'g',currency:s.currency||'¥',
+     lang:(s.lang==='en'||s.lang==='zh')?s.lang:LANG,
+     tab:tabOk, nick, avatar, account, password},
+   stats,
+   lists:lists,
+   activeId:lists.some(l=>l.id===d.activeId)?d.activeId:lists[0].id};
+}
+
+const SAMPLE=[
+{nzh:'帐篷',nen:'Tent',cat:'庇护',bzh:'示例 2P 双层',ben:'Sample 2P double-wall',weight:1600,price:1200,flag:'pack'},
+{nzh:'地钉',nen:'Tent stakes',cat:'庇护',weight:12,qty:8,price:8,flag:'pack'},
+{nzh:'睡袋',nen:'Sleeping bag',cat:'睡眠',bzh:'舒适 0℃',ben:'0°C comfort',weight:900,price:800,flag:'pack'},
+{nzh:'充气垫',nen:'Sleeping pad',cat:'睡眠',bzh:'R值 3.5',ben:'R-value 3.5',weight:420,price:450,flag:'pack'},
+{nzh:'背包 45L',nen:'Backpack 45L',cat:'背负',weight:1100,price:900,flag:'pack'},
+{nzh:'冲锋衣',nen:'Hardshell jacket',cat:'衣物',weight:350,price:700,flag:'worn'},
+{nzh:'抓绒',nen:'Fleece',cat:'衣物',weight:280,price:250,flag:'pack'},
+{nzh:'徒步鞋',nen:'Hiking shoes',cat:'衣物',weight:400,qty:2,price:600,flag:'worn'},
+{nzh:'登山杖',nen:'Trekking poles',cat:'其他',bzh:'碳纤',ben:'Carbon',weight:240,qty:2,price:300,flag:'worn'},
+{nzh:'炉头',nen:'Stove',cat:'炊具',weight:90,price:180,flag:'pack'},
+{nzh:'钛锅 750ml',nen:'Ti pot 750ml',cat:'炊具',weight:130,price:220,flag:'pack'},
+{nzh:'气罐 230g',nen:'Fuel canister 230g',cat:'炊具',weight:380,price:35,flag:'consumable'},
+{nzh:'饮用水',nen:'Drinking water',cat:'水与食物',bzh:'2L',ben:'2L',weight:2000,price:5,flag:'consumable'},
+{nzh:'行动粮',nen:'Trail food',cat:'水与食物',bzh:'两日',ben:'2 days',weight:900,price:80,flag:'consumable'},
+{nzh:'滤水器',nen:'Water filter',cat:'水与食物',weight:60,price:260,flag:'pack',status:'todo'},
+{nzh:'头灯',nen:'Headlamp',cat:'照明',weight:80,price:180,flag:'pack'},
+{nzh:'充电宝 10000',nen:'Power bank 10000',cat:'电子',weight:200,price:120,flag:'pack'},
+{nzh:'急救包',nen:'First aid kit',cat:'安全急救',weight:150,price:90,flag:'pack'},
+{nzh:'地图 / 哨子',nen:'Map / whistle',cat:'导航',weight:40,price:30,flag:'pack'}
+];
+const sampleItems=()=>SAMPLE.map(s=>({name:LANG==='en'?s.nen:s.nzh,cat:s.cat,
+ brand:LANG==='en'?(s.ben||''):(s.bzh||''),weight:s.weight,qty:s.qty||1,price:s.price,
+ flag:s.flag,status:s.status||'owned'}));
+function defaultDB(){const l=cleanList({name:t('sampleName'),target:6000,note:t('sampleNote'),items:sampleItems()});
+ return{version:2,settings:{unit:'g',currency:'¥',lang:LANG,tab:'gear',nick:'',avatar:'🥾',account:'',password:''},
+   stats:{totalPoints:0,totalKm:0,streak:0,lastDate:'',places:[],logs:[]},
+   lists:[l],activeId:l.id};}
+
+const hadLocal=!!localStorage.getItem(KEY);
+function loadDB(){
+ try{const d=JSON.parse(localStorage.getItem(KEY));if(d&&Array.isArray(d.lists)&&d.lists.length)return cleanDB(d);}catch(e){}
+ try{const old=JSON.parse(localStorage.getItem('hiking-gear-v1'));
+   if(Array.isArray(old)&&old.length){const db=defaultDB();db.lists=[cleanList({name:t('myList'),items:old})];db.activeId=db.lists[0].id;return db;}}catch(e){}
+ return defaultDB();
+}
+let db=loadDB(), editId=null, packMode=false;
+LANG=db.settings.lang;
+const curList=()=>db.lists.find(l=>l.id===db.activeId)||db.lists[0];
+
+function save(){
+ try{localStorage.setItem(KEY,JSON.stringify(db));}
+ catch(e){console.warn('save failed',e);}
+}
+
+/* ============ 统计 ============ */
+function stats(items){
+ const s=f=>items.filter(f).reduce((a,i)=>a+tw(i),0);
+ const base=s(i=>i.flag==='pack'), worn=s(i=>i.flag==='worn'), cons=s(i=>i.flag==='consumable');
+ const cost=items.reduce((a,i)=>a+tp(i),0);
+ const todo=items.filter(i=>i.status==='todo').reduce((a,i)=>a+tp(i),0);
+ const big3=items.filter(i=>['庇护','睡眠','背负'].includes(i.cat)&&i.flag==='pack').reduce((a,i)=>a+tw(i),0);
+ return{base,worn,cons,pack:base+cons,all:base+worn+cons,cost,todo,
+   count:items.reduce((a,i)=>a+i.qty,0),big3};
+}
+
+/* ============ 饼图 ============ */
+function arcPath(cx,cy,R,r,a0,a1){
+ const P=(a,rr)=>[(cx+rr*Math.cos(a)).toFixed(2),(cy+rr*Math.sin(a)).toFixed(2)];
+ const big=(a1-a0)>Math.PI?1:0;
+ const [x0,y0]=P(a0,R),[x1,y1]=P(a1,R),[x2,y2]=P(a1,r),[x3,y3]=P(a0,r);
+ return `M${x0} ${y0}A${R} ${R} 0 ${big} 1 ${x1} ${y1}L${x2} ${y2}A${r} ${r} 0 ${big} 0 ${x3} ${y3}Z`;
+}
+function renderChart(){
+ const L=curList(), metric=$('#chartMetric').value, scope=$('#chartScope').value;
+ const items=L.items.filter(i=>scope==='all'?true:scope==='pack'?i.flag==='pack':scope==='worn'?i.flag==='worn':i.flag!=='worn');
+ const val=i=>metric==='weight'?tw(i):tp(i);
+ const fmt=metric==='weight'?fmtW:fmtM;
+ const rows=CATS.map((c,k)=>({c,color:COLORS[k%COLORS.length],
+     v:items.filter(i=>i.cat===c).reduce((a,i)=>a+val(i),0)}))
+   .filter(r=>r.v>0).sort((a,b)=>b.v-a.v);
+ const total=rows.reduce((a,r)=>a+r.v,0);
+ const cs=getComputedStyle(document.body);
+ const txt=cs.color, sub=getComputedStyle(document.body).getPropertyValue('--sub')||'#6b7280';
+ const bg=getComputedStyle(document.querySelector('.panel')).backgroundColor||'#fff';
+ const line=getComputedStyle(document.querySelector('.panel')).borderTopColor||'#ddd';
+ const cx=132,cy=152,R=100,r=62;
+ const scopeName={all:t('scAll'),backpack:t('scBackpack'),pack:t('scPack'),worn:t('scWorn')}[scope];
+ const title=metric==='weight'?t('chWeight')+scopeName:t('chPrice');
+
+ let slices='',labels='',legend='';
+ if(!total){
+   slices=`<circle cx="${cx}" cy="${cy}" r="${(R+r)/2}" fill="none" stroke="${line}" stroke-width="${R-r}"/>`;
+   legend=`<text x="252" y="60" font-size="13" fill="${sub}">${esc(t('noData'))}</text>`;
+ }else{
+   let a=-Math.PI/2;
+   rows.forEach(row=>{
+     const f=row.v/total, a1=a+f*Math.PI*2, nm=catLabel(row.c);
+     if(f>=0.9999){
+       slices+=`<circle cx="${cx}" cy="${cy}" r="${(R+r)/2}" fill="none" stroke="${row.color}" stroke-width="${R-r}"><title>${esc(nm)} ${fmt(row.v)} 100%</title></circle>`;
+     }else{
+       slices+=`<path d="${arcPath(cx,cy,R,r,a,a1)}" fill="${row.color}" stroke="${bg}" stroke-width="1.5"><title>${esc(nm)}: ${fmt(row.v)} (${(f*100).toFixed(1)}%)</title></path>`;
+     }
+     if(f>=0.07){
+       const mid=(a+a1)/2, rr=(R+r)/2;
+       labels+=`<text x="${(cx+rr*Math.cos(mid)).toFixed(1)}" y="${(cy+rr*Math.sin(mid)+4).toFixed(1)}" font-size="11" font-weight="600" fill="#fff" text-anchor="middle">${(f*100).toFixed(0)}%</text>`;
+     }
+     a=a1;
+   });
+   legend=rows.map((row,k)=>{
+     const y=56+k*19;
+     return `<rect x="252" y="${y-9}" width="10" height="10" rx="2" fill="${row.color}"/>
+       <text x="268" y="${y}" font-size="12" fill="${txt}">${esc(catLabel(row.c))}</text>
+       <text x="436" y="${y}" font-size="11" fill="${sub}" text-anchor="end">${fmt(row.v)} · ${(row.v/total*100).toFixed(1)}%</text>`;
+   }).join('');
+ }
+ const centerVal=total?fmt(total):'—';
+ $('#pie').innerHTML=
+  `<svg xmlns="http://www.w3.org/2000/svg" width="440" height="284" viewBox="0 0 440 284" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">
+     <rect x="0" y="0" width="440" height="284" fill="${bg}"/>
+     <text x="14" y="22" font-size="13" font-weight="600" fill="${txt}">${esc(title)}</text>
+     <text x="426" y="22" font-size="11" fill="${sub}" text-anchor="end">${esc(L.name)}</text>
+     ${slices}${labels}
+     <text x="${cx}" y="${cy-4}" font-size="11" fill="${sub}" text-anchor="middle">${metric==='weight'?t('chTotalW'):t('chTotalP')}</text>
+     <text x="${cx}" y="${cy+18}" font-size="17" font-weight="700" fill="${txt}" text-anchor="middle">${centerVal}</text>
+     ${legend}
+   </svg>`;
+}
+$('#chartMetric').onchange=renderChart;
+$('#chartScope').onchange=renderChart;
+$('#chartPng').onclick=()=>{
+ const svg=document.querySelector('#pie svg');if(!svg)return;
+ const s=new XMLSerializer().serializeToString(svg);
+ const img=new Image();
+ img.onload=()=>{
+   const c=document.createElement('canvas');c.width=880;c.height=568;
+   const ctx=c.getContext('2d');
+   ctx.fillStyle=getComputedStyle(document.querySelector('.panel')).backgroundColor||'#fff';
+   ctx.fillRect(0,0,c.width,c.height);ctx.drawImage(img,0,0,c.width,c.height);
+   c.toBlob(b=>{const a=document.createElement('a');const u=URL.createObjectURL(b);
+     a.href=u;a.download=curList().name+'-chart.png';a.click();setTimeout(()=>URL.revokeObjectURL(u),2000);});
+ };
+ img.onerror=()=>alert(t('pngFail'));
+ img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(s);
+};
+
+/* ============ 静态文案 & 语言切换 ============ */
+function renderCatOptions(){
+ const a=$('#f-cat').value, b=$('#fCat').value;
+ $('#f-cat').innerHTML=CATS.map(c=>`<option value="${c}">${esc(catLabel(c))}</option>`).join('');
+ $('#fCat').innerHTML=`<option value="">${esc(t('allCats'))}</option>`+CATS.map(c=>`<option value="${c}">${esc(catLabel(c))}</option>`).join('');
+ if(a)$('#f-cat').value=a;
+ $('#fCat').value=b||'';
+}
+function applyI18n(){
+ document.documentElement.lang=LANG==='en'?'en':'zh-CN';
+ document.querySelectorAll('[data-i18n]').forEach(el=>{el.textContent=t(el.dataset.i18n);});
+ document.querySelectorAll('[data-i18n-html]').forEach(el=>{el.innerHTML=t(el.dataset.i18nHtml);});
+ document.querySelectorAll('[data-i18n-ph]').forEach(el=>{el.placeholder=t(el.dataset.i18nPh);});
+ const lz=$('#langZh'), le=$('#langEn');
+ if(lz) lz.classList.toggle('on',LANG==='zh');
+ if(le) le.classList.toggle('on',LANG==='en');
+ const ld=document.getElementById('meLangDesc');
+ if(ld) ld.textContent=LANG==='en'?t('meLangEn'):t('meLangZh');
+ $('#packMode').textContent=packMode?t('packExit'):t('packMode');
+ $('#submit').textContent=editId?t('saveEdit'):t('add');
+ $('#formTitle').textContent=editId?t('formTitleEdit')+$('#f-name').value:t('formTitleAdd');
+ renderCatOptions();
+ render();
+ renderProfile();
+ renderRankUI();
+ syncMileFormUI();
+}
+function setLang(l){if(LANG===l)return;LANG=l;db.settings.lang=l;save();applyI18n();}
+function showMeHome(){
+  const home=document.getElementById('meHome');
+  if(home) home.classList.remove('hidden');
+  ['meSub-lang','meSub-account'].forEach(id=>{
+    const sub=document.getElementById(id);
+    if(sub) sub.classList.add('hidden');
+  });
+}
+function openMeSub(key){
+  if(key!=='lang' && key!=='account') return;
+  const home=document.getElementById('meHome');
+  if(home) home.classList.add('hidden');
+  ['meSub-lang','meSub-account'].forEach(id=>{
+    const sub=document.getElementById(id);
+    if(sub) sub.classList.toggle('hidden', id!==('meSub-'+key));
+  });
+  if(key==='account'){
+    const u=document.getElementById('meUser');
+    const p=document.getElementById('mePass');
+    if(u) u.value=db.settings.account||'';
+    if(p) p.value=db.settings.password||'';
+  }
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+document.getElementById('view-me').addEventListener('click',e=>{
+  const langBtn=e.target.closest('[data-lang]');
+  if(langBtn){ setLang(langBtn.dataset.lang); return; }
+  const card=e.target.closest('[data-me]');
+  if(card){ openMeSub(card.dataset.me); return; }
+  if(e.target.closest('[data-me-back]')) showMeHome();
+});
+function bindAccount(){
+  const saveBtn=document.getElementById('meAccountSave');
+  const clearBtn=document.getElementById('meAccountClear');
+  if(saveBtn&&!saveBtn.dataset.bound){
+    saveBtn.dataset.bound='1';
+    saveBtn.onclick=()=>{
+      db.settings.account=String(document.getElementById('meUser')?.value||'').trim().slice(0,80);
+      db.settings.password=String(document.getElementById('mePass')?.value||'').slice(0,80);
+      save();
+      renderProfile();
+      alert(t('meAccountSaved'));
+    };
+  }
+  if(clearBtn&&!clearBtn.dataset.bound){
+    clearBtn.dataset.bound='1';
+    clearBtn.onclick=()=>{
+      db.settings.account='';
+      db.settings.password='';
+      const u=document.getElementById('meUser');
+      const p=document.getElementById('mePass');
+      if(u) u.value='';
+      if(p) p.value='';
+      save();
+      renderProfile();
+    };
+  }
+}
+
+/* ============ 标签页（底部栏） ============ */
+const TABS=['gear','data','overview','mode','me'];
+const AVATARS=['🥾','⛰️','🏕️','🧭','🌲','🦊','🐻','🌙'];
+function renderProfile(){
+  const av=document.getElementById('meAvatar');
+  const nk=document.getElementById('meNick');
+  if(av) av.textContent=db.settings.avatar||AVATARS[0];
+  if(nk && document.activeElement!==nk) nk.value=db.settings.nick||'';
+  const ad=document.getElementById('meAccountDesc');
+  if(ad) ad.textContent=db.settings.account?db.settings.account:t('meAccountDesc');
+}
+function bindProfile(){
+  const av=document.getElementById('meAvatar');
+  const nk=document.getElementById('meNick');
+  if(!av||av.dataset.bound) return;
+  av.dataset.bound='1';
+  av.onclick=()=>{
+    const cur=db.settings.avatar||AVATARS[0];
+    const i=AVATARS.indexOf(cur);
+    db.settings.avatar=AVATARS[(i+1)%AVATARS.length];
+    save(); renderProfile();
+  };
+  nk.addEventListener('input',()=>{
+    db.settings.nick=String(nk.value||'').slice(0,20);
+    save();
+  });
+}
+
+/* ============ 里程积分 / 段位 ============ */
+const RANK_TABLE=[
+  {major:'启程', majorEn:'Embark', minor:'启程 I', minorEn:'Embark I', pts:0},
+  {major:'启程', majorEn:'Embark', minor:'启程 II', minorEn:'Embark II', pts:30},
+  {major:'启程', majorEn:'Embark', minor:'启程 III', minorEn:'Embark III', pts:60},
+  {major:'健步', majorEn:'Stride', minor:'健步 I', minorEn:'Stride I', pts:100},
+  {major:'健步', majorEn:'Stride', minor:'健步 II', minorEn:'Stride II', pts:250},
+  {major:'健步', majorEn:'Stride', minor:'健步 III', minorEn:'Stride III', pts:400},
+  {major:'远途', majorEn:'Trek', minor:'远途 I', minorEn:'Trek I', pts:500},
+  {major:'远途', majorEn:'Trek', minor:'远途 II', minorEn:'Trek II', pts:1000},
+  {major:'远途', majorEn:'Trek', minor:'远途 III', minorEn:'Trek III', pts:1500},
+  {major:'跋涉', majorEn:'Odyssey', minor:'跋涉 I', minorEn:'Odyssey I', pts:2000},
+  {major:'跋涉', majorEn:'Odyssey', minor:'跋涉 II', minorEn:'Odyssey II', pts:3000},
+  {major:'跋涉', majorEn:'Odyssey', minor:'跋涉 III', minorEn:'Odyssey III', pts:4000},
+  {major:'征途', majorEn:'Campaign', minor:'征途 I', minorEn:'Campaign I', pts:5000},
+  {major:'征途', majorEn:'Campaign', minor:'征途 II', minorEn:'Campaign II', pts:7000},
+  {major:'征途', majorEn:'Campaign', minor:'征途 III', minorEn:'Campaign III', pts:8500},
+  {major:'行者', majorEn:'Wayfarer', minor:'行者 I', minorEn:'Wayfarer I', pts:10000},
+  {major:'行者', majorEn:'Wayfarer', minor:'行者 II', minorEn:'Wayfarer II', pts:13000},
+  {major:'行者', majorEn:'Wayfarer', minor:'行者 III', minorEn:'Wayfarer III', pts:16000},
+  {major:'无疆', majorEn:'Boundless', minor:'无疆 I', minorEn:'Boundless I', pts:20000},
+  {major:'无疆', majorEn:'Boundless', minor:'无疆 II', minorEn:'Boundless II', pts:30000},
+  {major:'无疆', majorEn:'Boundless', minor:'无疆 III', minorEn:'Boundless III', pts:50000}
+];
+const rankMajor=r=>LANG==='en'?(r.majorEn||r.major):r.major;
+const rankMinor=r=>LANG==='en'?(r.minorEn||r.minor):r.minor;
+function todayStr(){
+  const d=new Date();
+  const y=d.getFullYear(), m=String(d.getMonth()+1).padStart(2,'0'), day=String(d.getDate()).padStart(2,'0');
+  return y+'-'+m+'-'+day;
+}
+function ydayStr(){
+  const d=new Date(); d.setDate(d.getDate()-1);
+  const y=d.getFullYear(), m=String(d.getMonth()+1).padStart(2,'0'), day=String(d.getDate()).padStart(2,'0');
+  return y+'-'+m+'-'+day;
+}
+function ensureStats(){
+  if(!db.stats) db.stats={totalPoints:0,totalKm:0,streak:0,lastDate:'',places:[],logs:[]};
+  return db.stats;
+}
+function rankFromPoints(p){
+  let cur=RANK_TABLE[0], next=RANK_TABLE[1]||null;
+  for(let i=0;i<RANK_TABLE.length;i++){
+    if(p>=RANK_TABLE[i].pts){ cur=RANK_TABLE[i]; next=RANK_TABLE[i+1]||null; }
+  }
+  return {cur, next};
+}
+function streakMult(streak){
+  if(streak<=0) return 1;
+  if(streak%7===0) return 3;
+  if(streak===1) return 1;
+  return 2;
+}
+function renderRankUI(){
+  const st=ensureStats();
+  const {cur,next}=rankFromPoints(st.totalPoints);
+  const cards=$('#rankCards');
+  if(cards){
+    const need=next?Math.max(0,next.pts-st.totalPoints):0;
+    const sub=next?t('dataNeedMore')+need:t('dataMaxRank');
+    cards.innerHTML=[
+      [t('dataCardRank'), esc(rankMinor(cur)), 1],
+      [t('dataCardPts'), String(Math.round(st.totalPoints*10)/10), 1],
+      [t('dataCardKm'), (Math.round(st.totalKm*10)/10)+' km', 0],
+      [t('dataCardStreak'), st.streak+t('dataDays'), 0]
+    ].map(([k,v,h])=>`<div class="card${h?' hl':''}"><span>${esc(k)}</span><b>${v}</b></div>`).join('')
+    +`<div class="mini" style="grid-column:1/-1;margin-top:2px">${esc(sub)} · ${esc(rankMajor(cur))}</div>`;
+  }
+  const tbl=$('#rankTable');
+  if(tbl){
+    let lastMajor='';
+    tbl.innerHTML=`<thead><tr><th>${t('dataThMajor')}</th><th>${t('dataThMinor')}</th><th class="num">${t('dataThPts')}</th></tr></thead><tbody>`+
+      RANK_TABLE.map(r=>{
+        const on=cur.minor===r.minor;
+        const majKey=rankMajor(r);
+        const maj=majKey===lastMajor?'':majKey; lastMajor=majKey;
+        let pts=r.pts===0?t('dataInit'):String(r.pts);
+        if(r.pts===50000) pts=r.pts+t('dataUncap');
+        return `<tr${on?' style="background:rgba(47,125,93,.12)"':''}><td>${esc(maj)}</td><td>${esc(rankMinor(r))}</td><td class="num">${esc(pts)}</td></tr>`;
+      }).join('')+`</tbody>`;
+  }
+  const his=$('#mileHistory');
+  if(his){
+    if(!st.logs.length) his.innerHTML=`<div class="mini">${t('dataNoLog')}</div>`;
+    else his.innerHTML=st.logs.slice(0,30).map(l=>{
+      return `<div style="display:flex;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)">
+        <div style="flex:1;min-width:0">${esc(l.date)} · ${l.km} km · +${l.points} (${t('dataMult')}${l.mult})</div>
+        <span class="op" data-mile-edit="${esc(l.date)}">${t('dataEdit')}</span>
+        <span class="op del" data-mile-del="${esc(l.date)}">${t('dataDelLog')}</span>
+      </div>`;
+    }).join('');
+  }
+  renderOverview();
+}
+function renderOverview(){
+  const board=$('#overviewBoard');
+  if(!board) return;
+  const st=ensureStats();
+  const {cur,next}=rankFromPoints(st.totalPoints);
+  const nick=db.settings.nick||t('overviewYou');
+  const pts=Math.round(st.totalPoints*10)/10;
+  const km=Math.round(st.totalKm*10)/10;
+  const need=next?Math.max(0,next.pts-st.totalPoints):0;
+  const progress=next?Math.min(100,Math.round((st.totalPoints/(next.pts||1))*100)):100;
+  // 本机仅一人；接入服务器后可替换为真实列表
+  const rows=[{name:nick,pts,rank:rankMinor(cur),km,streak:st.streak,me:true}];
+  board.innerHTML=`
+    <div class="lb-hero">
+      <div class="lb-rank-badge">#1</div>
+      <div class="lb-name">${esc(nick)}</div>
+      <div class="lb-meta">${esc(rankMinor(cur))} · ${t('overviewLocalOnly')} · ${t('overviewStreak')} ${st.streak}${t('dataDays')}</div>
+      <div class="lb-pts">${pts}<span>${t('overviewPts')}</span></div>
+      <div class="lb-meta" style="margin-top:6px">${next?esc(t('overviewNeedPts')+need):esc(t('overviewTopTier'))} · ${km} km</div>
+      <div class="lb-bar" style="--w:${progress}%"><i style="width:${progress}%"></i></div>
+    </div>
+    <div class="lb-list">
+      ${rows.map((r,i)=>{
+        const top=i===0?' top1':i===1?' top2':i===2?' top3':'';
+        const delay=(.08+i*.06).toFixed(2);
+        return `<div class="lb-row${r.me?' me':''}${top}" style="animation-delay:${delay}s">
+          <div class="lb-pos">${i+1}</div>
+          <div class="lb-info"><b>${esc(r.name)}</b><div class="mini">${esc(r.rank)} · ${r.km} km</div></div>
+          <div class="lb-score">${r.pts}<div class="mini">${t('overviewPts')}</div></div>
+        </div>`;
+      }).join('')}
+    </div>
+    <div class="lb-foot">${t('overviewBoardHint').replace(/<[^>]+>/g,'')}</div>`;
+}
+function prevDate(dateStr){
+  const d=new Date(dateStr+'T12:00:00');
+  d.setDate(d.getDate()-1);
+  const y=d.getFullYear(), m=String(d.getMonth()+1).padStart(2,'0'), day=String(d.getDate()).padStart(2,'0');
+  return y+'-'+m+'-'+day;
+}
+function nextDate(dateStr){
+  const d=new Date(dateStr+'T12:00:00');
+  d.setDate(d.getDate()+1);
+  const y=d.getFullYear(), m=String(d.getMonth()+1).padStart(2,'0'), day=String(d.getDate()).padStart(2,'0');
+  return y+'-'+m+'-'+day;
+}
+function recomputeFromLogs(st){
+  // 按日期升序重算倍数与积分，保证编辑/删除后全链路一致
+  const asc=[...st.logs].sort((a,b)=>a.date.localeCompare(b.date));
+  let streak=0, lastDate=null, lastValid=false;
+  for(const l of asc){
+    const km=Math.max(0,Number(l.km)||0);
+    if(lastDate && l.date===nextDate(lastDate) && lastValid){
+      streak=km>=1?streak+1:0;
+    }else{
+      streak=km>=1?1:0;
+    }
+    l.km=km;
+    l.mult=km>=1?streakMult(streak):1;
+    l.points=Math.round(km*l.mult*10)/10;
+    l.placeBonus=0; l.place=l.place||'';
+    lastDate=l.date;
+    lastValid=km>=1;
+  }
+  const desc=[...asc].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,60);
+  st.logs=desc;
+  st.totalKm=Math.round(desc.reduce((a,l)=>a+l.km,0)*100)/100;
+  st.totalPoints=Math.round(desc.reduce((a,l)=>a+l.points,0)*10)/10;
+  st.places=[];
+  st.lastDate=desc[0]?desc[0].date:'';
+  let curStreak=0;
+  if(desc.length){
+    let expect=desc[0].date;
+    for(const l of desc){
+      if(l.date!==expect) break;
+      if(l.km<1) break;
+      curStreak++;
+      expect=prevDate(expect);
+    }
+  }
+  st.streak=curStreak;
+}
+let mileEditDate=null;
+function syncMileFormUI(){
+  const title=document.getElementById('mileFormTitle');
+  const btn=$('#mileSubmit');
+  const cancel=$('#mileCancel');
+  const actions=document.querySelector('#mileForm .mile-actions');
+  if(title) title.textContent=mileEditDate?t('dataLogEditTitle'):t('dataLogTitle');
+  if(btn) btn.textContent=mileEditDate?t('dataLogBtnSave'):t('dataLogBtn');
+  if(cancel) cancel.style.display=mileEditDate?'':'none';
+  if(actions) actions.style.gridTemplateColumns=mileEditDate?'1fr 1fr':'1fr';
+}
+function resetMileForm(){
+  mileEditDate=null;
+  const d=$('#mileDate'); if(d) d.value=todayStr();
+  const k=$('#mileKm'); if(k) k.value='';
+  syncMileFormUI();
+}
+function settleMileage(){
+  const st=ensureStats();
+  const km=Math.max(0,parseFloat($('#mileKm').value)||0);
+  const dateInput=$('#mileDate');
+  let date=(dateInput&&dateInput.value)?dateInput.value:todayStr();
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(date)) date=todayStr();
+  const had=st.logs.some(l=>l.date===date);
+  if(had && !mileEditDate && !confirm(t('dataCoverConfirm'))) return;
+  st.logs=st.logs.filter(l=>l.date!==date);
+  st.logs.push({date, km, points:0, mult:1, placeBonus:0, place:''});
+  recomputeFromLogs(st);
+  save();
+  const entry=st.logs.find(l=>l.date===date);
+  renderRankUI();
+  const res=$('#mileResult');
+  if(res&&entry){
+    res.innerHTML=`${mileEditDate?t('dataLogUpdated'):t('dataGain')}<b>${entry.points}</b> · ${t('dataMult')}${entry.mult}`+
+      ` · ${t('dataCardRank')} <b>${esc(rankMinor(rankFromPoints(st.totalPoints).cur))}</b>`;
+  }
+  resetMileForm();
+}
+function editMileage(date){
+  const st=ensureStats();
+  const log=st.logs.find(l=>l.date===date);
+  if(!log) return;
+  mileEditDate=date;
+  openDataSub('log');
+  const d=$('#mileDate'); if(d) d.value=date;
+  const k=$('#mileKm'); if(k) k.value=log.km;
+  syncMileFormUI();
+}
+function deleteMileage(date){
+  if(!confirm(tf('dataDelLogConfirm',date))) return;
+  const st=ensureStats();
+  st.logs=st.logs.filter(l=>l.date!==date);
+  recomputeFromLogs(st);
+  save();
+  if(mileEditDate===date) resetMileForm();
+  renderRankUI();
+}
+function bindMileage(){
+  const btn=$('#mileSubmit');
+  if(btn&&!btn.dataset.bound){
+    btn.dataset.bound='1';
+    btn.onclick=settleMileage;
+  }
+  const cancel=$('#mileCancel');
+  if(cancel&&!cancel.dataset.bound){
+    cancel.dataset.bound='1';
+    cancel.onclick=resetMileForm;
+  }
+  const his=$('#mileHistory');
+  if(his&&!his.dataset.bound){
+    his.dataset.bound='1';
+    his.addEventListener('click',e=>{
+      const ed=e.target.closest('[data-mile-edit]');
+      if(ed){ editMileage(ed.getAttribute('data-mile-edit')); return; }
+      const del=e.target.closest('[data-mile-del]');
+      if(del) deleteMileage(del.getAttribute('data-mile-del'));
+    });
+  }
+  const d=$('#mileDate');
+  if(d&&!d.value) d.value=todayStr();
+  syncMileFormUI();
+}
+const MODE_KEYS=['mugo','caesar','dage','shdage','yyjie','otaru','wake','crayon','never'];
+function showModeHome(){
+  const home=document.getElementById('modeHome');
+  if(home) home.classList.remove('hidden');
+  MODE_KEYS.forEach(k=>{
+    const el=document.getElementById('modeSub-'+k);
+    if(el) el.classList.add('hidden');
+  });
+}
+function openModeSub(key){
+  if(!MODE_KEYS.includes(key)) return;
+  const home=document.getElementById('modeHome');
+  if(home) home.classList.add('hidden');
+  MODE_KEYS.forEach(k=>{
+    const el=document.getElementById('modeSub-'+k);
+    if(el) el.classList.toggle('hidden', k!==key);
+  });
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+const DATA_KEYS=['log','ranks','history'];
+function showDataHome(){
+  const home=document.getElementById('dataHome');
+  if(home) home.classList.remove('hidden');
+  DATA_KEYS.forEach(k=>{
+    const el=document.getElementById('dataSub-'+k);
+    if(el) el.classList.add('hidden');
+  });
+  renderRankUI();
+}
+function openDataSub(key){
+  if(!DATA_KEYS.includes(key)) return;
+  const home=document.getElementById('dataHome');
+  if(home) home.classList.add('hidden');
+  DATA_KEYS.forEach(k=>{
+    const el=document.getElementById('dataSub-'+k);
+    if(el) el.classList.toggle('hidden', k!==key);
+  });
+  renderRankUI();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function setTab(tab){
+ if(!TABS.includes(tab)) tab='gear';
+ db.settings.tab=tab;
+ TABS.forEach(k=>{
+   const v=document.getElementById('view-'+k);
+   if(v) v.classList.toggle('hidden', k!==tab);
+ });
+ document.querySelectorAll('#bottomNav button').forEach(b=>{
+   b.classList.toggle('on', b.dataset.tab===tab);
+ });
+ if(tab==='mode') showModeHome();
+ if(tab==='data') showDataHome();
+ if(tab==='overview') renderOverview();
+ if(tab==='me') showMeHome();
+ save();
+}
+document.getElementById('bottomNav').addEventListener('click',e=>{
+ const b=e.target.closest('button[data-tab]');
+ if(b) setTab(b.dataset.tab);
+});
+document.getElementById('view-mode').addEventListener('click',e=>{
+ const card=e.target.closest('[data-mode]');
+ if(card){ openModeSub(card.dataset.mode); return; }
+ if(e.target.closest('[data-mode-back]')) showModeHome();
+});
+document.getElementById('view-data').addEventListener('click',e=>{
+ const card=e.target.closest('[data-data]');
+ if(card){ openDataSub(card.dataset.data); return; }
+ if(e.target.closest('[data-data-back]')) showDataHome();
+});
+
+/* ============ 渲染 ============ */
+function renderTarget(){
+ const L=curList(), st=stats(L.items);
+ if(L.target>0){
+   const pct=Math.min(100,st.base/L.target*100), over=st.base>L.target;
+   $('#targetBox').innerHTML=`<div class="mini">${t('tTarget')} ${fmtW(L.target)} ｜ ${t('tNow')} ${fmtW(st.base)} ｜ ${over?t('tOver')+fmtW(st.base-L.target):t('tLeft')+fmtW(L.target-st.base)}</div>
+     <div class="bar" style="height:9px;margin-top:4px"><i class="${over?'over':''}" style="width:${pct}%"></i></div>`;
+ }else $('#targetBox').innerHTML='';
+}
+function renderPackBar(){
+ const box=$('#packBar'); if(!box)return;
+ if(!packMode){box.innerHTML='';return;}
+ const L=curList(), n=L.items.length, k=L.items.filter(i=>i.checked).length;
+ const w=L.items.filter(i=>i.checked).reduce((a,i)=>a+tw(i),0);
+ const pct=n?k/n*100:0;
+ box.innerHTML=`<div class="mini">${t('pPacked')} <b>${k}/${n}</b> ${t('pItems')} · ${t('pWeight')} <b>${fmtW(w)}</b>${n&&k===n?t('pDone'):''}</div>
+   <div class="bar" style="height:9px;margin-top:4px"><i style="width:${pct}%"></i></div>`;
+}
+function render(){
+ const L=curList(), st=stats(L.items);
+ $('#listSel').innerHTML=db.lists.map(l=>`<option value="${l.id}"${l.id===db.activeId?' selected':''}>${esc(l.name)} (${l.items.length})</option>`).join('');
+ $('#target').value=L.target||''; $('#note').value=L.note||'';
+ $('#unit').value=db.settings.unit; $('#cur').value=db.settings.currency;
+ renderTarget();
+
+ const hero=$('#cardsHero');
+ if(hero){
+   hero.innerHTML=[
+     [t('cBase'),fmtW(st.base),1],[t('cPack'),fmtW(st.pack),1],
+     [t('cAll'),fmtW(st.all),0],[t('cCost'),fmtM(st.cost),1]
+   ].map(([k,v,h])=>`<div class="card${h?' hl':''}"><span>${esc(k)}</span><b>${v}</b></div>`).join('');
+ }
+ $('#cards').innerHTML=[
+   [t('cCons'),fmtW(st.cons),0],[t('cWorn'),fmtW(st.worn),0],[t('cBig3'),fmtW(st.big3),0],
+   [t('cTodo'),fmtM(st.todo),0],[t('cCount'),st.count+t('pcs'),0]
+ ].map(([k,v,h])=>`<div class="card${h?' hl':''}"><span>${esc(k)}</span><b>${v}</b></div>`).join('');
+
+ const q=$('#q').value.trim().toLowerCase(), fc=$('#fCat').value, ff=$('#fFlag').value, sort=$('#sort').value;
+ const cmp={cat:(a,b)=>CATS.indexOf(a.cat)-CATS.indexOf(b.cat)||tw(b)-tw(a),
+   weight:(a,b)=>tw(b)-tw(a),price:(a,b)=>tp(b)-tp(a),name:(a,b)=>a.name.localeCompare(b.name,LANG==='en'?'en':'zh')};
+ const list=L.items.filter(i=>
+     (i.name+i.brand+i.note+i.cat+catLabel(i.cat)).toLowerCase().includes(q) &&
+     (!fc||i.cat===fc) &&
+     (!ff||(ff==='todo'?i.status==='todo':i.flag===ff))
+   ).sort(cmp[sort]);
+
+ const CN=packMode?12:11;
+ $('#table').innerHTML=`<thead><tr>${packMode?'<th>✔</th>':''}<th>${t('thName')}</th><th>${t('thCat')}</th><th>${t('thBrand')}</th>
+   <th class="num">${t('thUnitW')}</th><th class="num">${t('thQty')}</th><th class="num">${t('thTotalW')}</th>
+   <th class="num">${t('thUnitP')}</th><th class="num">${t('thTotalP')}</th><th>${t('thFlag')}</th><th>${t('thStatus')}</th><th class="noprint">${t('thOp')}</th></tr></thead><tbody>`+
+   (list.map(i=>`<tr class="${packMode&&i.checked?'done':''}">
+     ${packMode?`<td><input type="checkbox" class="ck" data-act="check" data-id="${i.id}"${i.checked?' checked':''}></td>`:''}
+     <td>${i.link?`<a href="${esc(i.link)}" target="_blank" rel="noopener noreferrer">${esc(i.name)}</a>`:esc(i.name)}
+       ${i.note?`<div class="note">${esc(i.note)}</div>`:''}</td>
+     <td>${esc(catLabel(i.cat))}</td><td>${esc(i.brand)}</td>
+     <td class="num">${fmtW(i.weight)}</td><td class="num">${i.qty}</td>
+     <td class="num"><b>${fmtW(tw(i))}</b></td>
+     <td class="num">${fmtM(i.price)}</td><td class="num">${fmtM(tp(i))}</td>
+     <td><span class="tag">${esc(flagLabel(i.flag))}</span></td>
+     <td>${i.status==='todo'?`<span class="tag w">${t('todo')}</span>`:`<span class="mini">${t('owned')}</span>`}</td>
+     <td class="noprint"><span class="op" data-act="edit" data-id="${i.id}">${t('edit')}</span>
+       <span class="op" data-act="copy" data-id="${i.id}">${t('copy')}</span>
+       <span class="op del" data-act="del" data-id="${i.id}">${t('del')}</span></td></tr>`).join('')
+     ||`<tr><td colspan="${CN}" class="mini">${t('noMatch')}</td></tr>`)+
+   `</tbody><tfoot><tr>${packMode?'<th></th>':''}<th colspan="5">${t('filterTotal')}</th>
+     <th class="num">${fmtW(list.reduce((a,i)=>a+tw(i),0))}</th><th></th>
+     <th class="num">${fmtM(list.reduce((a,i)=>a+tp(i),0))}</th><th colspan="3"></th></tr></tfoot>`;
+
+ const rows=CATS.map(c=>{const g=L.items.filter(i=>i.cat===c);
+   return{c,n:g.reduce((a,i)=>a+i.qty,0),w:g.reduce((a,i)=>a+tw(i),0),p:g.reduce((a,i)=>a+tp(i),0)};})
+   .filter(r=>r.n).sort((a,b)=>b.w-a.w);
+ $('#cats').innerHTML=`<thead><tr><th>${t('thCat')}</th><th class="num">${t('thCount')}</th><th class="num">${t('thWeight')}</th>
+   <th class="num">${t('thPctW')}</th><th>${t('thBarW')}</th><th class="num">${t('thCost')}</th><th class="num">${t('thPctP')}</th></tr></thead><tbody>`+
+   rows.map(r=>{const pw=st.all?r.w/st.all*100:0, pp=st.cost?r.p/st.cost*100:0;
+     return `<tr><td>${esc(catLabel(r.c))}</td><td class="num">${r.n}</td><td class="num">${fmtW(r.w)}</td>
+     <td class="num">${pw.toFixed(1)}%</td><td><div class="bar"><i style="width:${pw}%"></i></div></td>
+     <td class="num">${fmtM(r.p)}</td><td class="num">${pp.toFixed(1)}%</td></tr>`;}).join('')+`</tbody>`;
+
+ const top=[...L.items].sort((a,b)=>tw(b)-tw(a)).slice(0,5), max=top.length?tw(top[0]):1;
+ $('#top5').innerHTML=top.map(i=>`<div style="display:flex;gap:10px;align-items:center;margin:5px 0">
+   <div style="flex:0 0 150px;font-size:13px">${esc(i.name)}</div>
+   <div class="bar" style="flex:1"><i style="width:${tw(i)/max*100}%"></i></div>
+   <div class="num" style="flex:0 0 90px;font-size:13px">${fmtW(tw(i))}</div></div>`).join('')||`<div class="mini">${t('noData')}</div>`;
+
+ renderChart();
+ renderPackBar();
+}
+
+/* ============ 交互 ============ */
+function resetForm(){editId=null;$('#form').reset();$('#f-qty').value=1;
+ $('#submit').textContent=t('add');$('#formTitle').textContent=t('formTitleAdd');
+ const more=document.getElementById('formMore'); if(more) more.open=false;}
+$('#form').addEventListener('submit',e=>{
+ e.preventDefault();
+ const old=editId?curList().items.find(i=>i.id===editId):null;
+ const o=cleanItem({id:editId||uid(),name:$('#f-name').value.trim(),cat:$('#f-cat').value,brand:$('#f-brand').value.trim(),
+   weight:$('#f-weight').value,qty:$('#f-qty').value,price:$('#f-price').value,flag:$('#f-flag').value,
+   status:$('#f-status').value,link:$('#f-link').value.trim(),note:$('#f-note').value.trim(),
+   checked:old?old.checked:false});
+ if(!o.name)return;
+ const L=curList();
+ const idx=editId?L.items.findIndex(i=>i.id===editId):-1;
+ if(idx>=0)L.items[idx]=o; else L.items.push(o);
+ resetForm();save();render();
+});
+$('#cancel').onclick=resetForm;
+document.addEventListener('keydown',e=>{if(e.key==='Escape')resetForm();});
+
+$('#table').addEventListener('click',e=>{
+ const el=e.target.closest('[data-act]');if(!el)return;
+ const L=curList(), i=L.items.find(x=>x.id===el.dataset.id);if(!i)return;
+ const act=el.dataset.act;
+ if(act==='check'){i.checked=el.checked;save();renderPackBar();
+   el.closest('tr').classList.toggle('done',i.checked);return;}
+ if(act==='del'){if(confirm(tf('askDelItem',i.name))){L.items=L.items.filter(x=>x!==i);if(editId===i.id)resetForm();save();render();}}
+ else if(act==='copy'){L.items.push(cleanItem({...i,id:uid(),checked:false}));save();render();}
+ else{editId=i.id;$('#f-name').value=i.name;$('#f-cat').value=i.cat;$('#f-brand').value=i.brand;
+   $('#f-weight').value=i.weight;$('#f-qty').value=i.qty;$('#f-price').value=i.price;
+   $('#f-flag').value=i.flag;$('#f-status').value=i.status;$('#f-link').value=i.link;$('#f-note').value=i.note;
+   $('#submit').textContent=t('saveEdit');$('#formTitle').textContent=t('formTitleEdit')+i.name;
+   const more=document.getElementById('formMore'); if(more) more.open=true;
+   window.scrollTo({top:0,behavior:'smooth'});}
+});
+const noticeBar=document.getElementById('noticeBar');
+const noticeDismiss=document.getElementById('noticeDismiss');
+if(noticeBar&&localStorage.getItem('hike-notice-hide')==='1') noticeBar.classList.add('hidden');
+if(noticeDismiss) noticeDismiss.onclick=()=>{
+  noticeBar&&noticeBar.classList.add('hidden');
+  try{localStorage.setItem('hike-notice-hide','1');}catch(e){}
+};
+
+['q','fCat','fFlag','sort'].forEach(id=>$('#'+id).addEventListener('input',render));
+$('#unit').onchange=e=>{db.settings.unit=e.target.value;save();render();};
+$('#cur').onchange=e=>{db.settings.currency=e.target.value;save();render();};
+$('#target').addEventListener('input',e=>{curList().target=num(e.target.value);save();renderTarget();});
+$('#note').addEventListener('input',e=>{curList().note=e.target.value;save();});
+$('#listSel').onchange=e=>{db.activeId=e.target.value;resetForm();save();render();};
+$('#listNew').onclick=()=>{const n=prompt(t('askNewName'),t('defNewName'));if(!n)return;
+ const l=cleanList({name:n,items:[]});db.lists.push(l);db.activeId=l.id;save();render();};
+$('#listRename').onclick=()=>{const L=curList();const n=prompt(t('askRename'),L.name);if(!n)return;L.name=n;save();render();};
+$('#listCopy').onclick=()=>{const L=curList();const c=cleanList({...L,id:uid(),name:L.name+t('copySuffix'),
+ items:L.items.map(i=>({...i,id:uid()}))});db.lists.push(c);db.activeId=c.id;save();render();};
+$('#listDel').onclick=()=>{if(db.lists.length<2)return alert(t('keepOne'));
+ if(confirm(tf('askDelList',curList().name))){db.lists=db.lists.filter(l=>l.id!==db.activeId);db.activeId=db.lists[0].id;resetForm();save();render();}};
+$('#clear').onclick=()=>{if(confirm(t('askClear'))){curList().items=[];resetForm();save();render();}};
+$('#packMode').onclick=()=>{packMode=!packMode;
+ $('#packMode').textContent=packMode?t('packExit'):t('packMode');render();};
+$('#packReset').onclick=()=>{if(!confirm(t('askPackReset')))return;
+ curList().items.forEach(i=>i.checked=false);save();render();};
+
+/* ============ 导入导出 ============ */
+function dl(name,text,type){const a=document.createElement('a');
+ const u=URL.createObjectURL(new Blob([text],{type}));
+ a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),2000);}
+const stamp=()=>new Date().toISOString().slice(0,10);
+$('#exp').onclick=()=>dl('gear-backup-'+stamp()+'.json',JSON.stringify(db,null,2),'application/json');
+$('#csv').onclick=()=>{const L=curList();
+ const head=t('csvHead')+'\n';
+ const body=L.items.map(i=>[i.name,catLabel(i.cat),i.brand,i.weight,i.qty,tw(i),i.price,tp(i),flagLabel(i.flag),
+   i.status==='todo'?t('todo'):t('owned'),i.link,i.note].map(v=>`"${String(v).replace(/"/g,'""')}"`).join(',')).join('\n');
+ dl(L.name+'.csv','\ufeff'+head+body,'text/csv');};
+$('#md').onclick=()=>{const L=curList(),st=stats(L.items);
+ let t2=`# ${L.name}\n\n${L.note||''}\n\n- ${t('mdBase')}: ${fmtW(st.base)}\n- ${t('mdPack')}: ${fmtW(st.pack)}\n- ${t('mdAll')}: ${fmtW(st.all)}\n- ${t('mdCost')}: ${fmtM(st.cost)}\n\n`;
+ t2+=`| ${t('thName')} | ${t('thCat')} | ${t('thBrand')} | ${t('thUnitW')} | ${t('thQty')} | ${t('thTotalW')} | ${t('thTotalP')} | ${t('thFlag')} |\n|---|---|---|---:|---:|---:|---:|---|\n`;
+ t2+=L.items.map(i=>`| ${i.name} | ${catLabel(i.cat)} | ${i.brand} | ${fmtW(i.weight)} | ${i.qty} | ${fmtW(tw(i))} | ${fmtM(tp(i))} | ${flagLabel(i.flag)} |`).join('\n');
+ dl(L.name+'.md',t2,'text/markdown');};
+$('#print').onclick=()=>window.print();
+$('#imp').onclick=()=>$('#file').click();
+$('#file').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();
+ r.onload=()=>{try{
+     const d=JSON.parse(r.result);
+     if(d&&Array.isArray(d.lists)){if(confirm(t('askImport'))){db=cleanDB(d);LANG=db.settings.lang;save();applyI18n();setTab(db.settings.tab);}}
+     else if(Array.isArray(d)){const l=cleanList({name:t('importedList'),items:d});db.lists.push(l);db.activeId=l.id;save();render();}
+     else throw 0;
+   }catch(err){alert(t('badFile'));}};
+ r.readAsText(f);e.target.value='';};
+
+/* 分享链接 */
+const enc=s=>{const b=new TextEncoder().encode(s);let x='';b.forEach(v=>x+=String.fromCharCode(v));return btoa(x).replace(/\+/g,'-').replace(/\//g,'_');};
+const dec=s=>{s=s.replace(/-/g,'+').replace(/_/g,'/');return new TextDecoder().decode(Uint8Array.from(atob(s),c=>c.charCodeAt(0)));};
+$('#share').onclick=async()=>{
+ if(!confirm(t('askShare')))return;
+ const url=location.origin+location.pathname+'#d='+enc(JSON.stringify(curList()));
+ $('#shareBox').innerHTML=esc(t('shareTip'))+'<br><a href="'+esc(url)+'">'+esc(url)+'</a>';
+ try{await navigator.clipboard.writeText(url);$('#shareBox').innerHTML+='<br>'+esc(t('copied'));}catch(e){}
+};
+function readHash(){const m=location.hash.match(/d=([^&]+)/);if(!m)return;
+ try{const l=cleanList(JSON.parse(dec(m[1])));l.id=uid();l.name=l.name+t('sharedSuffix');
+   db.lists.push(l);db.activeId=l.id;save();}catch(e){}
+ history.replaceState(null,'',location.pathname);}
+
+/* 仓库云端数据 */
+function fromRepo(ask){
+ fetch('data.json?t='+Date.now()).then(r=>r.ok?r.json():null).then(d=>{
+   if(!d)return ask&&alert(t('noRepo'));
+   if(ask&&!confirm(t('askRepo')))return;
+   if(Array.isArray(d)){const b=defaultDB();b.lists=[cleanList({name:t('repoList'),items:d})];b.activeId=b.lists[0].id;db=b;}
+   else db=cleanDB(d);
+   LANG=db.settings.lang;save();applyI18n();
+ }).catch(()=>ask&&alert(t('repoFail')));
+}
+$('#repo').onclick=()=>fromRepo(true);
+
+/* ============ 启动 ============ */
+readHash();
+bindProfile();
+bindAccount();
+bindMileage();
+ensureStats();
+applyI18n();
+setTab(db.settings.tab);
+if(!hadLocal){save();fromRepo(false);}
+if(window.matchMedia){const mq=matchMedia('(prefers-color-scheme:dark)');
+ mq.addEventListener?mq.addEventListener('change',renderChart):mq.addListener(renderChart);}
+
+ /* ===== 示例清单双语切换（新增） ===== */
+function localizeSample(){
+  db.lists.forEach(l=>{
+    ['sampleName','sampleNote'].forEach(k=>{
+      if(l.name===I18N.zh[k]||l.name===I18N.en[k]) l.name=t(k);
+      if(l.note===I18N.zh[k]||l.note===I18N.en[k]) l.note=t(k);
+    });
+    (l.items||[]).forEach(it=>{
+      const s=SAMPLE.find(x=>x.nzh===it.name||x.nen===it.name);
+      if(!s) return;
+      it.name = LANG==='en' ? s.nen : s.nzh;
+      if(it.brand===(s.bzh||'')||it.brand===(s.ben||''))
+        it.brand = LANG==='en' ? (s.ben||'') : (s.bzh||'');
+    });
+  });
+}
+function _redraw(){ if(typeof render==='function')render(); else if(typeof renderAll==='function')renderAll(); }
+localizeSample(); save(); _redraw();          // 打开页面时先按当前语言修正一次
+let _lastLang=LANG;
+document.addEventListener('click',()=>{ setTimeout(()=>{
+  if(LANG===_lastLang) return;                // 语言没变就不管
+  _lastLang=LANG; localizeSample(); save(); _redraw();
+},0); },true);
+/* ===== 新增结束 ===== */
+
+/* ================= 装备清单增强模块 v1 ================= */
+(function(){
+if(window.__gearPlus) return; window.__gearPlus=1;
+
+const L=(zh,en)=>LANG==='en'?en:zh;
+const view=document.getElementById('view-gear')
+  ||document.querySelector('[id^="view-"]:not(#view-routes)')||document.body;
+const getItems=()=>{try{return curList().items||[]}catch(e){return []}};
+const redraw=()=>{['render','renderAll','draw','refresh'].some(n=>{
+  if(typeof window[n]==='function'){window[n]();return true}})};
+const num=n=>Number(n)||0;
+const tot=i=>num(i.weight)*num(i.qty||1);
+const cost=i=>num(i.price)*num(i.qty||1);
+const packed=i=>!!(i.packed||i.done||i.checked);
+const key=(it,i)=>it&&it.id!=null?String(it.id):'idx'+i;
+
+/* 找装备行：table 优先，其次 data-id，其次常见 class */
+function getRows(){
+  const t=view.querySelector('table');
+  if(t) return [...(t.querySelector('tbody')||t).rows].filter(r=>r.cells.length>1);
+  let e=[...view.querySelectorAll('[data-id]')];
+  if(!e.length) e=[...view.querySelectorAll('.item,.gear-item,.row,li')];
+  return e.filter(r=>r.querySelector('input,button')||r.textContent.trim());
+}
+/* 行 → 装备下标 */
+function idxOf(row,pos){
+  const list=getItems(), did=row.dataset.id;
+  if(did!=null){const k=list.findIndex(x=>String(x.id)===String(did)); if(k>=0) return k;}
+  return pos<list.length?pos:-1;
+}
+
+/* ---- 工具条 ---- */
+const bar=document.createElement('div');
+bar.className='noprint';
+bar.style.cssText='display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0';
+bar.innerHTML=`
+<input id="gpQ" type="search" style="flex:1;min-width:150px;padding:6px 8px;border:1px solid var(--line,#e3e7e5);border-radius:6px;background:var(--card,#fff);color:inherit">
+<select id="gpCat" style="padding:6px;border-radius:6px;border:1px solid var(--line,#e3e7e5);background:var(--card,#fff);color:inherit"></select>
+<select id="gpSt" style="padding:6px;border-radius:6px;border:1px solid var(--line,#e3e7e5);background:var(--card,#fff);color:inherit"></select>
+<select id="gpSort" style="padding:6px;border-radius:6px;border:1px solid var(--line,#e3e7e5);background:var(--card,#fff);color:inherit"></select>
+<button id="gpUn" type="button" class="ghost sm"></button>
+<button id="gpReset" type="button" class="ghost sm"></button>`;
+
+const info=document.createElement('div');
+info.className='mini';
+info.style.cssText='font-size:13px;margin:6px 0;line-height:1.7';
+const pbWrap=document.createElement('div');
+pbWrap.style.cssText='height:8px;border-radius:4px;background:var(--line,#ddd);overflow:hidden;margin:4px 0 10px';
+const pb=document.createElement('div');
+pb.style.cssText='height:100%;width:0;transition:width .3s';
+pbWrap.appendChild(pb);
+
+function mount(){
+  if(bar.parentNode) return;
+  const a=view.querySelector('table')
+    ||view.querySelector('#gearBody,#items,#listBody')
+    ||view.querySelector('h2')?.nextElementSibling
+    ||view.firstElementChild;
+  if(a&&a.parentNode) a.parentNode.insertBefore(bar,a); else view.appendChild(bar);
+  bar.after(info); info.after(pbWrap);
+}
+const $=id=>bar.querySelector('#'+id);
+const F={q:'',cat:'',st:'',un:false,sort:'def'};
+
+function labels(){
+  $('gpQ').placeholder=L('搜索名称 / 品牌 / 备注…','Search name / brand / note…');
+  $('gpUn').textContent=(F.un?'✅ ':'')+L('仅未打包','Unpacked only');
+  $('gpUn').classList.toggle('on',F.un);
+  $('gpReset').textContent=L('重置','Reset');
+  const opt=(v,zh,en)=>`<option value="${v}">${L(zh,en)}</option>`;
+  $('gpSt').innerHTML=opt('','全部状态','All status')+opt('owned','已有','Owned')+opt('todo','待购','To buy');
+  $('gpSt').value=F.st;
+  $('gpSort').innerHTML=opt('def','默认顺序','Default')+opt('w','按总重 ↓','Weight ↓')
+    +opt('p','按总价 ↓','Cost ↓')+opt('n','按名称','Name')+opt('c','按分类','Category');
+  $('gpSort').value=F.sort;
+  const cats=[...new Set(getItems().map(i=>i.cat).filter(Boolean))];
+  $('gpCat').innerHTML=opt('','全部分类','All categories')
+    +cats.map(c=>`<option value="${c}">${c}</option>`).join('');
+  $('gpCat').value=cats.includes(F.cat)?F.cat:''; F.cat=$('gpCat').value;
+}
+
+bar.addEventListener('input',e=>{
+  const id=e.target.id;
+  if(id==='gpQ')F.q=e.target.value.trim().toLowerCase();
+  if(id==='gpCat')F.cat=e.target.value;
+  if(id==='gpSt')F.st=e.target.value;
+  if(id==='gpSort')F.sort=e.target.value;
+  sig=''; tick();
+});
+bar.addEventListener('click',e=>{
+  const b=e.target.closest('#gpUn,#gpReset'); if(!b) return;
+  if(b.id==='gpUn'){ F.un=!F.un; }
+  else { F.q='';F.cat='';F.st='';F.un=false;F.sort='def'; $('gpQ').value=''; }
+  labels(); sig=''; tick();
+});
+
+/* ---- 过滤 / 排序 / 统计 ---- */
+function apply(){
+  const rows=getRows(); if(!rows.length) return;
+  const items=getItems();
+  const hit=i=>{
+    if(!i) return false;
+    if(F.cat&&i.cat!==F.cat) return false;
+    if(F.st&&(i.status||'owned')!==F.st) return false;
+    if(F.un&&packed(i)) return false;
+    if(F.q&&!(`${i.name||''} ${i.brand||''} ${i.note||''}`.toLowerCase().includes(F.q))) return false;
+    return true;
+  };
+  let shown=0,sw=0,sp=0;
+  rows.forEach((r,pos)=>{
+    const i=items[idxOf(r,pos)], ok=hit(i);
+    r.style.display=ok?'':'none';
+    if(ok){shown++;sw+=tot(i);sp+=cost(i);}
+  });
+if(F.sort!=='def'){
+    const kf={w:i=>-tot(i),p:i=>-cost(i),n:i=>(i.name||''),c:i=>(i.cat||'')}[F.sort];
+    curList().items.sort((a,b)=>{const x=kf(a),y=kf(b);
+      return typeof x==='number'?x-y:String(x).localeCompare(String(y),LANG==='en'?'en':'zh');});
+    save(); redraw();
+  }
+  const all=getItems();
+  const back=all.filter(i=>i.flag==='pack').reduce((a,i)=>a+tot(i),0);
+  const todo=all.filter(i=>(i.status||'owned')==='todo');
+  const target=num(curList().target);
+  const on=F.q||F.cat||F.st||F.un;
+  info.innerHTML=(on?`🔍 ${L('显示','Showing')} <b>${shown}</b>/${all.length} ${L('项','items')} · ${sw} g · ¥${sp.toFixed(0)}<br>`:'')
+    +`🎒 ${L('背包总重','Pack weight')} <b>${back} g</b>`
+    +(target?` / ${L('目标','target')} ${target} g `+(back>target
+      ?`<span style="color:var(--warn,#e5484d)">(${L('超出','over')} ${back-target} g)</span>`
+      :`<span style="color:var(--acc,#30a46c)">(${L('余量','left')} ${target-back} g)</span>`):'')
+    +(todo.length?`<br>🛒 ${L('待购','To buy')} <b>${todo.length}</b> ${L('件','items')} · ${L('预计','est.')} ¥${todo.reduce((a,i)=>a+cost(i),0).toFixed(0)}`:'');
+  if(target){pbWrap.style.display='';const r=Math.min(back/target,1);
+    pb.style.width=(r*100)+'%';
+    pb.style.background=back>target?'var(--warn,#e5484d)':r>.85?'#f5a524':'var(--acc,#30a46c)';}
+  else pbWrap.style.display='none';
+}
+
+/* ---- 撤销删除 ---- */
+let prev=new Map(),toast=null;
+function watchDelete(){
+  const cur=new Map();
+  db.lists.forEach(l=>(l.items||[]).forEach((i,idx)=>cur.set(key(i,idx),{i,l,idx})));
+  let gone=null;
+  prev.forEach((v,k)=>{if(!cur.has(k))gone=v;});
+  prev=cur;
+  if(!gone) return;
+  if(toast) toast.remove();
+  toast=document.createElement('div');
+  toast.style.cssText='position:fixed;left:50%;bottom:calc(var(--nav-h,64px) + env(safe-area-inset-bottom,0px) + 16px);transform:translateX(-50%);z-index:9999;padding:10px 14px;border-radius:10px;background:var(--txt,#222);color:var(--card,#fff);font-size:14px;box-shadow:0 4px 16px rgba(0,0,0,.3);display:flex;gap:12px;align-items:center';
+  toast.innerHTML=`<span>${L('已删除','Deleted')}「${gone.i.name}」</span><button class="ghost sm" style="color:inherit;border-color:currentColor">${L('撤销','Undo')}</button>`;
+  toast.querySelector('button').onclick=()=>{
+    gone.l.items.splice(Math.min(gone.idx,gone.l.items.length),0,gone.i);
+    save();redraw();toast.remove();toast=null;sig='';
+  };
+  document.body.appendChild(toast);
+  setTimeout(()=>{if(toast){toast.remove();toast=null}},6000);
+}
+
+/* ---- 轮询同步 ---- */
+let sig='';
+function tick(){
+  mount(); if(!bar.parentNode) return;
+  const items=getItems();
+  const s=[items.length,items.map((x,i)=>key(x,i)).join(','),getRows().length,
+           LANG,F.q,F.cat,F.st,F.un,F.sort,db.activeId].join('|');
+  if(s===sig) return; sig=s;
+  labels(); apply(); watchDelete();
+}
+setInterval(tick,250); tick();
+})();
+/* ================= 增强模块结束 ================= */
+
+/* ================= 拖拽排序 + 批量操作 v2 ================= */
+(function(){
+if(window.__gearDrag) return; window.__gearDrag=1;
+const L=(zh,en)=>LANG==='en'?en:zh;
+const view=document.getElementById('view-gear')
+  ||document.querySelector('[id^="view-"]:not(#view-routes)')||document.body;
+const items=()=>{try{return curList().items||[]}catch(e){return []}};
+const redraw=()=>{['render','renderAll','draw','refresh'].some(n=>{if(typeof window[n]==='function'){window[n]();return true}})};
+const key=(it,i)=>it&&it.id!=null?String(it.id):'idx'+i;
+
+function rows(){
+  const t=view.querySelector('table');
+  if(t) return [...(t.querySelector('tbody')||t).rows].filter(r=>r.cells.length>1&&!r.classList.contains('gdHeadRow'));
+  let e=[...view.querySelectorAll('[data-id]')];
+  if(!e.length) e=[...view.querySelectorAll('.item,.gear-item,.row,li')];
+  return e.filter(r=>r.querySelector('input,button')||r.textContent.trim());
+}
+function idxOf(row,pos){
+  const list=items(), did=row.dataset.id;
+  if(did!=null){const k=list.findIndex(x=>String(x.id)===String(did)); if(k>=0) return k;}
+  return pos<list.length?pos:-1;
+}
+const filtered=()=>{const q=document.getElementById('gpQ'),c=document.getElementById('gpCat'),
+  s=document.getElementById('gpSt'),u=document.getElementById('gpUn'),o=document.getElementById('gpSort');
+  return !!((q&&q.value)||(c&&c.value)||(s&&s.value)||(u&&u.classList.contains('on'))||(o&&o.value&&o.value!=='def'));};
+
+/* ---- 表头补一格，保持列对齐 ---- */
+function fixHead(){
+  const t=view.querySelector('table'); if(!t) return;
+  const hr=t.querySelector('thead tr')||t.rows[0];
+  if(!hr||!hr.cells||hr.querySelector('.gdCell')) return;
+  if(hr.cells.length<=1) return;
+  const th=document.createElement(hr.cells[0].tagName);
+  th.className='gdCell'; th.style.width='48px'; th.textContent='';
+  hr.insertBefore(th,hr.firstChild);
+}
+
+/* ---- 选择状态 ---- */
+const sel=new Set();
+const bar=document.createElement('div');
+bar.className='noprint';
+bar.style.cssText='position:fixed;left:50%;bottom:calc(var(--nav-h,64px) + env(safe-area-inset-bottom,0px) + 12px);transform:translateX(-50%);z-index:9998;display:none;gap:8px;align-items:center;padding:10px 14px;border-radius:12px;background:var(--card,#fff);color:var(--txt,#222);border:1px solid var(--line,#ccc);box-shadow:0 6px 24px rgba(0,0,0,.25);font-size:14px;flex-wrap:wrap';
+document.body.appendChild(bar);
+const btn=(txt,fn)=>{const b=document.createElement('button');b.type='button';b.textContent=txt;
+  b.className='ghost sm'; b.onclick=fn; return b;};
+function paintBar(){
+  if(!sel.size){bar.style.display='none';return;}
+  bar.style.display='flex'; bar.innerHTML='';
+  const n=document.createElement('span');
+  n.textContent=L(`已选 ${sel.size} 项`,`${sel.size} selected`); bar.appendChild(n);
+  const each=fn=>{items().forEach((it,i)=>{if(sel.has(key(it,i)))fn(it)});save();redraw();};
+  bar.appendChild(btn(L('标记已有','Mark owned'),()=>each(i=>i.status='owned')));
+  bar.appendChild(btn(L('标记待购','Mark to buy'),()=>each(i=>i.status='todo')));
+  bar.appendChild(btn(L('改分类','Category'),()=>{
+    const c=prompt(L('输入新分类名','New category name')); if(!c)return; each(i=>i.cat=c.trim());}));
+  bar.appendChild(btn(L('删除','Delete'),()=>{
+    if(!confirm(L(`删除选中的 ${sel.size} 项？`,`Delete ${sel.size} items?`)))return;
+    const l=curList(); l.items=l.items.filter((it,i)=>!sel.has(key(it,i)));
+    sel.clear();save();redraw();}));
+  bar.appendChild(btn(L('取消','Cancel'),()=>{sel.clear();sync();}));
+}
+
+/* ---- 拖拽 ---- */
+let dragKey=null;
+function move(fromKey,toKey){
+  const a=curList().items;
+  const fi=a.findIndex((x,i)=>key(x,i)===fromKey), ti=a.findIndex((x,i)=>key(x,i)===toKey);
+  if(fi<0||ti<0||fi===ti)return;
+  a.splice(ti,0,a.splice(fi,1)[0]); save(); redraw();
+}
+
+/* ---- 注入控件（独立单元格，不挤原列） ---- */
+function inject(){
+  fixHead();
+  const rs=rows(), off=filtered();
+  rs.forEach((row,pos)=>{
+    const k=idxOf(row,pos); if(k<0)return;
+    const kk=key(items()[k],k);
+    row.dataset.gk=kk;
+
+    /* 找/建专用容器 */
+    let host=row.querySelector('.gdCell');
+    if(!host){
+      if(row.cells){                       // 标准表格：新增一个 td
+        host=document.createElement('td');
+        host.className='gdCell';
+        host.style.cssText='width:48px;white-space:nowrap;padding:2px 4px;text-align:left';
+        row.insertBefore(host,row.firstChild);
+      }else{                               // 非表格：浮在行左侧，不占布局
+        host=document.createElement('span');
+        host.className='gdCell';
+        host.style.cssText='display:inline-flex;gap:4px;align-items:center;margin-right:6px';
+        row.insertBefore(host,row.firstChild);
+      }
+    }
+
+    let box=host.querySelector('.gdBox');
+    if(!box){
+      box=document.createElement('input'); box.type='checkbox'; box.className='gdBox';
+      box.style.cssText='margin:0;vertical-align:middle';
+      box.onclick=e=>{e.stopPropagation(); box.checked?sel.add(kk):sel.delete(kk); paintBar();};
+      host.appendChild(box);
+    }
+    box.checked=sel.has(kk);
+
+    let h=host.querySelector('.gdHandle');
+    if(!h){
+      h=document.createElement('span'); h.className='gdHandle'; h.textContent='⠿';
+      h.style.cssText='cursor:grab;opacity:.5;user-select:none;font-size:13px';
+      h.title=L('拖动排序','Drag to reorder');
+      host.appendChild(h);
+      h.addEventListener('dragstart',e=>{dragKey=kk;e.dataTransfer.effectAllowed='move';
+        try{e.dataTransfer.setData('text/plain',kk)}catch(_){}; row.style.opacity='.4';});
+      h.addEventListener('dragend',()=>{dragKey=null;row.style.opacity='';
+        rows().forEach(r=>r.style.boxShadow='');});
+      row.addEventListener('dragover',e=>{if(!dragKey)return;e.preventDefault();
+        row.style.boxShadow='inset 0 2px 0 var(--acc,#2f7d5d)';});
+      row.addEventListener('dragleave',()=>row.style.boxShadow='');
+      row.addEventListener('drop',e=>{e.preventDefault();row.style.boxShadow='';
+        if(dragKey)move(dragKey,kk);});
+    }
+    h.draggable=!off;
+    h.style.visibility=off?'hidden':'visible';
+  });
+}
+function sync(){ inject(); paintBar(); }
+let sig='';
+setInterval(()=>{
+  const s=[items().length,items().map((x,i)=>key(x,i)).join(','),rows().length,LANG,sel.size,filtered()].join('|');
+  if(s===sig)return; sig=s; sync();
+},250);
+sync();
+})();
+/* ================= 拖拽 + 批量 v2 结束 ================= */
+
+</script>
+</body>
+</html>
